@@ -290,3 +290,6 @@ body.tsr .ouv img.sticker-ouv { left: 31%; top: 13%; width: clamp(80px, 10vw, 15
 @media (prefers-reduced-motion: reduce) { .spe-pil { opacity: 1; translate: none; } }
 
 .missions b { color: var(--texte); font-weight: 700; }
+
+.caro.nu { margin: 0; border-radius: 14px; }
+.caro.nu .caro-piste img { aspect-ratio: 707 / 1000; }
