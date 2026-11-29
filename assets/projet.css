@@ -212,6 +212,9 @@ body.tsr .ouv img.sticker-ouv { left: 31%; top: 13%; width: clamp(80px, 10vw, 15
 .bloc .txt li b { color: var(--texte); }
 .op-fb { max-width: 560px; }
 .bio .accroche-bio { font-size: clamp(24px, 2.2vw, 30px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.1; color: var(--texte); margin-bottom: 18px; }
+.accroche-bio .soleil { display: inline-block; width: 0.95em; height: 0.95em; margin-left: 0.3em; vertical-align: -0.12em; transition: rotate .8s cubic-bezier(.2,.8,.2,1); }
+.accroche-bio:hover .soleil, .accroche-bio.tourne .soleil { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { .accroche-bio .soleil { transition: none; } }
 
 /* Pourquoi moi */
 .sous-titre { color: var(--doux); margin: -18px 0 30px; max-width: 52ch; font-size: 18px; }

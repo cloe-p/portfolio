@@ -158,3 +158,6 @@ document.querySelectorAll('.g3, .g4, .g5, .notices .pages, .ecrans').forEach(g =
   };
   g.addEventListener('scroll', maj, { passive: true }); addEventListener('resize', maj); addEventListener('load', maj); maj();
 });
+
+// le petit soleil de la bio tourne aussi quand on le touche sur téléphone
+document.querySelectorAll('.accroche-bio').forEach(p => p.addEventListener('click', () => p.classList.toggle('tourne')));
