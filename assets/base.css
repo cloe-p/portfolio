@@ -71,7 +71,16 @@ footer.joue h2 .l { animation: monte 0.9s cubic-bezier(.2,1.4,.4,1) forwards; an
 footer .tampon { position: absolute; right: var(--m); top: clamp(50px, 7vw, 90px); width: clamp(110px, 12vw, 160px); height: auto; animation: rond 14s linear infinite; }
 @keyframes rond { to { rotate: 360deg; } }
 footer .tampon text { fill: var(--lilas); font: 700 13.5px "Bricolage", sans-serif; letter-spacing: 2px; }
-@media (max-width: 700px) { footer { padding-top: 150px; } footer .tampon { top: 30px; width: 96px; } }
+@media (max-width: 700px) {
+  footer { padding-top: 48px; padding-bottom: 34px; }
+  footer h2 { margin-bottom: 24px; font-size: 12.5vw; line-height: 1; white-space: nowrap; }
+  footer .tampon { top: auto; bottom: 16px; right: var(--m); width: 72px; }
+  footer .fondtexte { top: 30%; font-size: 110px; }
+  footer .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  footer .btns .b { text-align: center; padding: 13px 8px; font-size: 14.5px; white-space: nowrap; }
+  footer .btns .b.plein { grid-column: 1 / -1; }
+  footer small { margin-top: 58px; }
+}
 @media (prefers-reduced-motion: reduce) { footer .fondtexte, footer .tampon { animation: none; } footer h2 .l { opacity: 1; translate: none; rotate: none; animation: none !important; } }
 /* Toulouse Social Run : touches de rouge */
 body.tsr .chiffres strong, body.tsr .cartes strong { color: var(--lilas); }
