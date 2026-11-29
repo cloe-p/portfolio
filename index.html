@@ -26,9 +26,9 @@ main > section[id] { scroll-margin-top: 80px; }
 /* ouverture */
 .hero { position: relative; height: 240vh; }
 .hero .colle { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
-.hero .cadre { --p: 0; position: absolute; width: calc(28vw + var(--p) * 72vw); height: calc(36svh + var(--p) * 64svh); min-width: 230px; border-radius: calc(28px * (1 - var(--p))); overflow: hidden; contain: layout paint; transform: translateZ(0); }
+.hero .cadre { --p: 0; position: absolute; inset: 0; overflow: hidden; border-radius: 0; transform-origin: 50% 50%; will-change: transform; }
 .hero .cadre::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0 0; height: 45%; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--nuit) 55%, transparent) 55%, var(--nuit)); opacity: var(--p); pointer-events: none; }
-.hero .cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%; scale: calc(1.25 - var(--p) * 0.25); will-change: scale; backface-visibility: hidden; }
+.hero .cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%; transform-origin: 50% 50%; will-change: transform; }
 .hero .cadre::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; opacity: calc(var(--p) * 0.15); pointer-events: none; }
 .hero h1 { position: relative; z-index: 3; font-size: clamp(56px, 11vw, 180px); display: flex; gap: 0.25em; white-space: nowrap; }
 .hero h1 span { display: inline-block; will-change: transform; }
@@ -42,8 +42,8 @@ main > section[id] { scroll-margin-top: 80px; }
 @keyframes dispo { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.8); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pastille-dispo::after { animation: none; } }
 .hero .indice { position: absolute; bottom: 26px; left: 50%; translate: -50% 0; z-index: 3; color: var(--doux); font-size: 14px; opacity: var(--q, 1); }
-@media (max-width: 700px) { .hero h1 { flex-direction: column; align-items: center; gap: 0; line-height: 0.95; } .hero .cadre img { object-position: 64% 50%; } .hero .cadre { width: calc(62vw + var(--p) * 38vw); height: calc(42svh + var(--p) * 58svh); } }
-@media (prefers-reduced-motion: reduce) { .hero { height: auto; } .hero .colle { position: relative; } .hero .cadre { --p: 1 !important; } .hero .bas { --o: 1 !important; --pe: auto !important; } .hero h1, .hero .qui, .hero .indice { display: none; } }
+@media (max-width: 700px) { .hero h1 { flex-direction: column; align-items: center; gap: 0; line-height: 0.95; } .hero .cadre img { object-position: 64% 50%; } }
+@media (prefers-reduced-motion: reduce) { .hero { height: auto; } .hero .colle { position: relative; } .hero .cadre { --p: 1 !important; transform: none !important; border-radius: 0 !important; } .hero .cadre img { transform: none !important; } .hero .bas { --o: 1 !important; --pe: auto !important; } .hero h1, .hero .qui, .hero .indice { display: none; } }
 /* sections */
 .defile { --x: -999px; --y: -999px; position: relative; display: grid; gap: 12px; padding: 8px 0; overflow: hidden; margin-inline: calc(-1 * var(--m)); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); background: radial-gradient(240px circle at var(--x) var(--y), color-mix(in srgb, var(--lilas) 14%, transparent), transparent 70%); }
 .piste { display: flex; gap: 10px; width: max-content; animation: glisse 40s linear infinite; }
@@ -258,21 +258,30 @@ document.querySelectorAll('.apparait').forEach(el => io.observe(el));
 {
   const hero = document.getElementById('haut'), cadre = hero.querySelector('.cadre'), colle = hero.querySelector('.colle');
   const hg = document.getElementById('hg'), hd = document.getElementById('hd');
-  let haut0 = 0, course = 1, mob = false, att = false, avant = -1;
-  const mesure = () => { haut0 = hero.offsetTop; course = Math.max(1, hero.offsetHeight - colle.offsetHeight); mob = innerWidth < 700; avant = -1; dessine(); };
+  // tout se fait avec des transformations (gérées par la carte graphique) : le cadre est à sa taille finale et on le réduit,
+  // l'image est agrandie d'autant à l'intérieur pour ne pas être déformée
+  const img = cadre.querySelector('img'), qui = colle.querySelector('.qui'), indice = colle.querySelector('.indice'), bas = colle.querySelector('.bas');
+  let haut0 = 0, course = 1, W = 1, H = 1, mob = false, att = false, avant = -1;
+  const mesure = () => { haut0 = hero.offsetTop; W = colle.offsetWidth; H = colle.offsetHeight; course = Math.max(1, hero.offsetHeight - H); mob = innerWidth < 700; avant = -1; dessine(); };
   const dessine = () => {
     att = false;
     const p = Math.min(1, Math.max(0, (scrollY - haut0) / course));
-    if (Math.abs(p - avant) < 0.0005) return; avant = p;
-    cadre.style.setProperty('--p', p.toFixed(4));
+    if (Math.abs(p - avant) < 0.0004) return; avant = p;
+    const w0 = mob ? W * 0.62 : Math.max(230, W * 0.28), h0 = H * (mob ? 0.42 : 0.36);
+    const sx = (w0 + (W - w0) * p) / W, sy = (h0 + (H - h0) * p) / H;
+    const m = Math.max(sx, sy) * (1.25 - 0.25 * p), r = 28 * (1 - p);
+    cadre.style.transform = `scale(${sx.toFixed(4)},${sy.toFixed(4)})`;
+    cadre.style.borderRadius = r < 0.1 ? '0' : `${(r / sx).toFixed(1)}px / ${(r / sy).toFixed(1)}px`;
+    img.style.transform = `scale(${(m / sx).toFixed(4)},${(m / sy).toFixed(4)})`;
+    cadre.style.setProperty('--p', p.toFixed(3));
     const e = Math.min(1, p * 1.6);
     hg.style.transform = mob ? `translate3d(${-e * 75}vw,0,0)` : `translate3d(${-e * 22}vw,0,0)`;
     hd.style.transform = mob ? `translate3d(${e * 75}vw,0,0)` : `translate3d(${e * 22}vw,0,0)`;
-    const t = (1 - Math.max(0, p - 0.5) * 2.4);
-    hg.style.opacity = hd.style.opacity = Math.max(0, t).toFixed(2);
-    colle.style.setProperty('--q', Math.max(0, 1 - p * 4).toFixed(2));
+    hg.style.opacity = hd.style.opacity = Math.max(0, 1 - Math.max(0, p - 0.5) * 2.4).toFixed(2);
+    const q = Math.max(0, 1 - p * 4).toFixed(2);
+    if (qui) qui.style.opacity = q; if (indice) indice.style.opacity = q;
     const o = Math.max(0, (p - 0.68) / 0.32);
-    colle.style.setProperty('--o', o.toFixed(2)); colle.style.setProperty('--pe', o > 0.5 ? 'auto' : 'none');
+    if (bas) { bas.style.opacity = o.toFixed(2); bas.style.pointerEvents = o > 0.5 ? 'auto' : 'none'; }
   };
   const zoom = () => { if (!att) { att = true; requestAnimationFrame(dessine); } };
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', zoom, { passive: true }); addEventListener('resize', mesure); addEventListener('load', mesure); mesure(); }
