@@ -195,7 +195,7 @@ tsr += bloc("identite", "L'identité",
         </div>
         <p style="margin:12px 0 0;font-size:14px;color:#5a5a5a;text-align:center">Logotype, logo principal et logo secondaire</p>
       </div>""",
-            ["3 logos : logotype, principal, secondaire", "La charte : 6 couleurs, 2 typos", "Les stickers et le t-shirt technique"])
+            ["<b>3 logos</b>&nbsp;: logotype, principal, secondaire", "<b>La charte</b>&nbsp;: 6 couleurs, 2 typos", "<b>Les stickers</b> et <b>le t-shirt technique</b>"])
 
 pano = "".join(z(T + f"car{i}.webp", f"Carrousel d'annonce de la nouvelle DA, slide {i}") for i in range(1, 7))
 tsr += bloc("da", "Nouvelle DA",
@@ -211,7 +211,7 @@ tsr += bloc("da", "Nouvelle DA",
         <a class="zoom" href="{T}tshirt.webp" style="background:#f2f1ee"><img src="{T}tshirt.webp" alt="T-shirt technique Toulouse Social Run, dos et face" loading="lazy" style="padding:6%"></a>
       </div>
       <div class="g g2"><p style="margin:0;color:var(--doux);font-size:14px">Les stickers, en trois couleurs</p><p style="margin:0;color:var(--doux);font-size:14px">Le t-shirt technique : TSR® côté cœur, logo principal au dos</p></div>""",
-            ["Carrousel d'annonce en 6 slides", "Stickers en 3 couleurs", "T-shirt technique pour les coureurs"])
+            ["<b>Carrousel d'annonce</b> en 6 slides", "<b>Stickers</b> en 3 couleurs", "<b>T-shirt technique</b> pour les coureurs"])
 
 tsr += bloc("evenements", "Événements &amp; runs partenaires",
             ["Brunch, pilates, cookies, pizza, run test… chaque run partenaire a son affiche, et avec la nouvelle DA, un gabarit reconnaissable."],
