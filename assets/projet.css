@@ -288,3 +288,5 @@ body.tsr .ouv img.sticker-ouv { left: 31%; top: 13%; width: clamp(80px, 10vw, 15
 .spe-leg i.bouge { opacity: 0; transform: translateY(8px); }
 @media (max-width: 560px) { .spe-pil b { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .spe-pil { opacity: 1; translate: none; } }
+
+.missions b { color: var(--texte); font-weight: 700; }
