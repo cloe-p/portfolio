@@ -1028,7 +1028,7 @@ ap += """  <div class="ouv" style="min-height:62svh">
   <section>
     <h2>Pourquoi moi&nbsp;?</h2>
     <p class="sous-titre">Parce que je fais une com qui donne envie de sortir. En trois mots&nbsp;:</p>
-    <div class="preuves"><div class="preuve"><strong class="n mot">Curieuse</strong><p>Un nouvel outil, un nouveau format, un nouveau secteur ? Je fonce. J'apprends vite, et j'adore ça.</p></div><div class="preuve"><strong class="n mot">Aventurière</strong><p>Un nouveau projet, une nouvelle marque, un nouveau défi ? J'y vais, même si je ne l'ai jamais fait.</p></div><div class="preuve"><strong class="n mot">Couteau suisse</strong><p>Réseaux, print, vidéo, newsletter, influence… Je passe de l'un à l'autre sans perdre le fil.</p></div></div>
+    <div class="pq-paquet" id="pq-paquet"><div class="pq-carte n" style="--r0:4deg;--r:-6deg;--x:-104%;--y:20px;--d:.1s"><b>Couteau suisse</b><p>Réseaux, print, vidéo, newsletter, influence… Je passe de l'un à l'autre sans perdre le fil.</p></div><div class="pq-carte c" style="--r0:-3deg;--r:5deg;--x:104%;--y:24px;--d:.1s"><b>Aventurière</b><p>Un nouveau projet, une nouvelle marque, un nouveau défi&nbsp;? J'y vais, même si je ne l'ai jamais fait.</p></div><div class="pq-carte v" style="--r0:0deg;--r:-1deg;--x:0%;--y:0px;--d:0s"><b>Curieuse</b><p>Un nouvel outil, un nouveau format, un nouveau secteur&nbsp;? Je fonce. J'apprends vite, et j'adore ça.</p></div></div><script>new IntersectionObserver(function(es,o){if(es[0].isIntersecting){es[0].target.classList.add("vu");o.disconnect()}},{threshold:.4}).observe(document.getElementById("pq-paquet"));</script>
   </section>
 
   <section>

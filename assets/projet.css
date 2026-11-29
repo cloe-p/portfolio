@@ -254,3 +254,17 @@ body.tsr .ouv img.sticker-ouv { left: 31%; top: 13%; width: clamp(80px, 10vw, 15
 .avant-com b { color: var(--texte); }
 @media (max-width: 800px) { .frise-p .axe { left: 9px; } .etape { grid-template-columns: 20px 1fr; gap: 14px; } .etape .point { grid-column: 1; } .etape.g .carte, .etape.d .carte { grid-column: 2; } .legende-frise { display: none; } .avant-com { text-align: left; } }
 @media (prefers-reduced-motion: reduce) { .etape .carte { opacity: 1; transform: none; transition: none; } }
+
+/* Pourquoi moi : paquet de cartes */
+.pq-paquet { position: relative; height: 330px; max-width: 1000px; margin: 0 auto; }
+.pq-carte { position: absolute; left: 50%; top: 20px; width: min(320px, 31%); translate: -50% 0; rotate: var(--r0); border-radius: 28px; padding: 30px 28px 32px; box-shadow: 0 24px 50px rgba(0,0,0,.45); transition: translate .9s cubic-bezier(.2,.8,.2,1), rotate .9s cubic-bezier(.2,.8,.2,1), scale .3s; transition-delay: var(--d); }
+.pq-paquet.vu .pq-carte { translate: calc(-50% + var(--x)) var(--y); rotate: var(--r); }
+.pq-carte:hover { scale: 1.04; z-index: 5; transition-delay: 0s; }
+.pq-carte b { display: block; font-size: clamp(34px, 3.4vw, 50px); letter-spacing: -0.05em; line-height: .95; margin-bottom: 16px; }
+.pq-carte p { margin: 0; font-size: 16.5px; line-height: 1.5; }
+.pq-carte.v { background: var(--lilas); color: var(--nuit); }
+.pq-carte.c { background: #f3efe4; color: var(--nuit); }
+.pq-carte.n { background: var(--carte); border: 1px solid var(--ligne); }
+.pq-carte.n b { color: var(--lilas); } .pq-carte.n p { color: #dad8d3; }
+@media (max-width: 900px) { .pq-paquet { height: auto; display: grid; gap: 20px; } .pq-carte { position: static; width: auto; translate: none !important; } .pq-carte.v { order: -1; } .pq-carte.n { order: 1; } }
+@media (prefers-reduced-motion: reduce) { .pq-carte { transition: none; } }
