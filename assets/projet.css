@@ -165,6 +165,8 @@ dialog.vue .nav:hover, dialog.vue .fermer:hover { background: var(--lilas); colo
 dialog.vue .prec { left: 22px; } dialog.vue .suiv { right: 22px; }
 dialog.vue .cpt { position: fixed; top: 28px; left: 50%; translate: -50% 0; color: #dad8d3; font-size: 14px; }
 dialog.vue [hidden] { display: none; }
+dialog.vue .vue-vid { display: block; max-width: 94vw; max-height: 78vh; width: auto; height: auto; border-radius: 12px; margin: 0 auto; background: #000; }
+.ouvrable figure { cursor: zoom-in; }
 a.zoom.serie { position: relative; }
 a.zoom.serie::after { content: attr(data-n) "  ⇆"; position: absolute; right: 10px; bottom: 10px; background: rgba(13,14,17,0.78); color: #fff; font-size: 12.5px; font-weight: 700; padding: 5px 10px; border-radius: 99px; pointer-events: none; }
 @media (max-width: 640px) { dialog.vue .nav { top: auto; bottom: 18px; translate: none; } }
