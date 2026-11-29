@@ -312,8 +312,8 @@ body.tsr .ouv img.sticker-ouv { left: 31%; top: 13%; width: clamp(80px, 10vw, 15
 
 .duo-print { margin: 10px 0 30px; }
 .rangee .vide { flex: var(--r) 1 0; }
-@media (max-width: 640px) { .duo-print .vide { display: none; } .duo-print figure { flex-basis: 100% !important; } }
-@media (max-width: 640px) { .g4 { grid-auto-columns: max-content; } .g4 > figure { width: 58vw; } .g4 > figure:has(.ratio-916) { width: calc(58vw * 0.703); } }
+@media (max-width: 640px) { .duo-print { flex-wrap: wrap; } .duo-print .vide { display: none; } .duo-print .carte-devient { flex-basis: 100% !important; } .duo-print .etude-cas, .duo-print .ordonnance { flex: 1 1 0 !important; min-width: 0; } }
+@media (max-width: 640px) { .g4 { grid-auto-columns: max-content; } .g4 > * { width: 58vw; } .g4 > figure:has(.ratio-916) { width: calc(58vw * 0.703); } }
 
 .sur-tel { display: none; }
 @media (hover: none), (max-width: 640px) { .sur-ordi { display: none; } .sur-tel { display: inline; } }
