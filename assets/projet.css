@@ -73,7 +73,14 @@ video.reel { width: 100%; border-radius: 14px; background: #000; }
 .etapes li { counter-increment: e; border-top: 2px solid var(--lilas); padding-top: 12px; font-weight: 700; }
 .etapes li::before { content: counter(e); display: block; color: var(--lilas); font-size: 14px; margin-bottom: 4px; }
 .etapes li small { display: block; font-weight: 400; color: var(--doux); font-size: 14px; margin-top: 4px; }
-@media (max-width: 640px) { .etapes { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .etapes { grid-template-columns: 1fr; gap: 0; position: relative; }
+  .etapes li { border-top: 0; padding: 0 0 18px 44px; position: relative; min-height: 28px; display: flex; flex-direction: column; justify-content: center; }
+  .etapes li:last-child { padding-bottom: 0; }
+  .etapes li::before { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--lilas); color: var(--nuit); display: grid; place-items: center; margin: 0; font-size: 13px; }
+  .etapes li small { margin-top: 2px; }
+  .etapes li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 28px; bottom: 0; width: 2px; background: color-mix(in srgb, var(--lilas) 45%, transparent); }
+}
 .avant { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; }
 .avant .fl { font-size: 28px; color: var(--lilas); }
 .stickers { max-width: 600px; background: #f2f1ee; border-radius: 22px; padding: clamp(18px, 2.4vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: clamp(12px, 1.8vw, 22px); }
