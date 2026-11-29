@@ -39,7 +39,11 @@ document.querySelectorAll('a.zoom').forEach(a => {
   a.addEventListener('click', ev => {
     ev.preventDefault();
     const i = a.querySelector('img');
-    liste = [[a.href, i.alt], ...suite.map(([u, t]) => [u, t || i.alt])]; pos = 0;
+    const gal = !suite.length && a.closest('.photos');
+    if (gal) {
+      const tous = [...gal.querySelectorAll('a.zoom')];
+      liste = tous.map(x => [x.href, (x.querySelector('img') || {}).alt || '']); pos = tous.indexOf(a);
+    } else { liste = [[a.href, i.alt], ...suite.map(([u, t]) => [u, t || i.alt])]; pos = 0; }
     affiche(); vue.showModal();
   });
 });
