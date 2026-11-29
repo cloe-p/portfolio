@@ -17,6 +17,8 @@
 .notices .pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 560px; }
 .notices .pages img { width: 100%; border-radius: 8px; box-shadow: 0 10px 24px rgba(0,0,0,0.35); }
 .logi { max-width: 620px; align-items: start; }
+.logi img { height: 337px; width: auto; max-width: 100%; object-fit: contain; }
+@media (max-width: 700px) { .logi img { height: auto; width: 100%; } }
 .caros { display: grid; grid-template-columns: repeat(2, minmax(0, var(--lc))); gap: 14px; margin-top: 18px; align-items: start; --lc: calc(min(52vh, 480px) * 0.8 + 2px); }
 .caro-carte { border: 1px solid var(--ligne); border-radius: 18px; padding: 18px; }
 .caro-carte .accroche { font-weight: 700; font-size: 16px; line-height: 1.3; margin: 8px 0 6px; color: var(--texte); }
