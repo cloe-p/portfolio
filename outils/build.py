@@ -11,6 +11,10 @@ def head(titre, desc, extra_css="", classe=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0d0e11">
 <title>{E(titre)} · Cloé Pérot</title>
 <meta name="description" content="{E(desc)}">
 <link rel="stylesheet" href="assets/base.css">
