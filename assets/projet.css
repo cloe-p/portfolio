@@ -96,7 +96,7 @@ video.reel { width: 100%; border-radius: 14px; background: #000; }
 .evol .quand { color: var(--lilas); font-size: 14px; margin: 0 0 18px; }
 .evol ul { margin: 0; padding: 0; list-style: none; }
 .evol li { padding: 8px 0; border-top: 1px solid var(--ligne); color: #d3d1cc; }
-@media (max-width: 640px) { .evol { grid-template-columns: 1fr; justify-items: center; } .evol > div { width: 100%; } .evol-fleche { rotate: 90deg; } }
+@media (max-width: 640px) { .evol { grid-template-columns: 1fr; justify-items: center; gap: 10px; } .evol > div { width: 100%; padding: 18px 18px 12px; border-radius: 18px; } .evol h3 { font-size: 21px; } .evol .quand { font-size: 13px; margin-bottom: 10px; } .evol li { font-size: 14.5px; padding: 6px 0; line-height: 1.4; } .evol-fleche { rotate: 90deg; width: 38px; height: 38px; } .evol-fleche svg { width: 19px; height: 19px; } }
 
 /* suivant */
 .suivant { display: block; position: relative; border-radius: 22px; overflow: hidden; min-height: 340px; }
