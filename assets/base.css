@@ -108,3 +108,21 @@ dialog.vue .nav, .caro-bt, .fermer, .son-bt { cursor: pointer; }
 .menu .langue:hover { border-color: var(--lilas); color: var(--lilas); }
 @media (max-width: 720px) { .menu nav .langue { margin-top: 18px; font-size: 18px; padding: 10px 18px; } }
 .vo { font-size: 13px !important; color: var(--doux) !important; font-style: italic; margin: 0 0 12px !important; }
+
+/* fenêtre du CV */
+dialog.fen-cv { border: 0; padding: 0; background: transparent; color: var(--texte); max-width: min(760px, 94vw); width: 100%; max-height: 92svh; }
+dialog.fen-cv::backdrop { background: rgba(5,5,7,0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.fen-cv-boite { position: relative; background: var(--carte); border: 1px solid var(--ligne); border-radius: 26px; padding: clamp(22px, 4vw, 36px); display: grid; gap: 20px; max-height: 92svh; overflow: auto; }
+.fen-cv-x { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.1); color: var(--texte); font: 700 22px/1 "Bricolage", sans-serif; cursor: pointer; }
+.fen-cv-x:hover { background: var(--lilas); color: var(--nuit); }
+.fen-cv-tag { display: inline-block; font-size: 13px; font-weight: 600; color: var(--nuit); background: var(--lilas); border-radius: 99px; padding: 4px 12px; }
+.fen-cv-tete h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.04em; margin: 12px 0 8px; }
+.fen-cv-tete p { color: var(--doux); margin: 0; max-width: 54ch; line-height: 1.5; padding-right: 30px; }
+.fen-cv-page { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+.fen-cv-page img { display: block; width: 100%; height: auto; }
+.fen-cv-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.fen-cv-btns .b { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 600; }
+.fen-cv-btns .b.plein { background: var(--lilas); color: var(--nuit); }
+.fen-cv-btns .b.ligne { border: 1px solid var(--ligne); color: var(--texte); }
+.fen-cv-btns .b.ligne:hover { border-color: var(--texte); }
+@media (max-width: 640px) { .fen-cv-btns .b { flex: 1 1 100%; } .fen-cv-tete p { font-size: 15.5px; } .fen-cv-tete h2 { margin-top: 10px; } }

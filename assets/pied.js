@@ -26,3 +26,24 @@ document.addEventListener('dragstart', e => { if (e.target.closest('img, video, 
     addEventListener('keydown', e => { if (e.key === 'Escape') bascule(false); });
   }
 }
+
+// « Mon CV » : une fenêtre avec l'aperçu du CV ATS, et les boutons pour l'ouvrir ou le télécharger
+{
+  const liens = document.querySelectorAll('a[data-cv]');
+  if (liens.length) {
+    const T = window.t || (x => x), pdf = liens[0].getAttribute('href');
+    const d = document.createElement('dialog');
+    d.className = 'fen-cv'; d.setAttribute('aria-labelledby', 'fen-cv-titre');
+    d.innerHTML = `<div class="fen-cv-boite">
+      <button type="button" class="fen-cv-x" aria-label="${T('Fermer')}">×</button>
+      <div class="fen-cv-tete"><span class="fen-cv-tag">${T('Version ATS')}</span><h2 id="fen-cv-titre">${T('Mon CV')}</h2>
+      <p>${T("C'est mon CV ATS : sobre et sans fioritures, pour être bien lu par les logiciels de recrutement. Les couleurs, les visuels et les projets, c'est tout le reste du site !")}</p></div>
+      <div class="fen-cv-page"><img src="assets/cv/cv-apercu.webp" alt="${T('Aperçu du CV de Cloé Pérot')}" loading="lazy"></div>
+      <div class="fen-cv-btns"><a class="b plein" href="${pdf}" download="CV_Cloe_Perot.pdf">${T('Télécharger le PDF')}</a><a class="b ligne" href="${pdf}" target="_blank" rel="noopener">${T('Ouvrir dans un onglet')}</a></div>
+    </div>`;
+    document.body.appendChild(d);
+    liens.forEach(a => a.addEventListener('click', e => { e.preventDefault(); d.showModal(); }));
+    d.querySelector('.fen-cv-x').addEventListener('click', () => d.close());
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  }
+}
