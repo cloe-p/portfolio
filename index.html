@@ -119,10 +119,10 @@ main > section[id] { scroll-margin-top: 80px; }
 .billet .embarq { font-weight: 700; font-size: 15px; }
 @media (max-width: 860px) {
   .billet { grid-template-columns: minmax(0,1fr) 82px; rotate: -1.5deg; border-radius: 20px; }
-  .billet .corps { grid-template-columns: 56px minmax(0,1fr); gap: 12px; padding: 16px 12px 16px 14px; min-width: 0; }
-  .billet .corps img { width: 56px; height: 70px; min-height: 0; border-radius: 10px; }
+  .billet .corps { grid-template-columns: 92px minmax(0,1fr); gap: 12px; padding: 14px 12px 14px 14px; min-width: 0; }
+  .billet .corps img { width: 100%; height: 100%; min-height: 150px; border-radius: 12px; }
   .billet .entete { font-size: 9px; letter-spacing: .08em; margin-bottom: 4px; }
-  .billet .trajet { font-size: 19px; gap: 6px; margin-bottom: 10px; white-space: nowrap; }
+  .billet .trajet { font-size: 17px; gap: 5px; margin-bottom: 10px; white-space: nowrap; }
   .billet .avion::after { font-size: 16px; }
   .billet .infos { gap: 6px 12px; }
   .billet .infos span { font-size: 9.5px; }
@@ -133,7 +133,9 @@ main > section[id] { scroll-margin-top: 80px; }
   .billet .gros { font-size: 15px; line-height: 1.1; }
   .billet .code { height: 34px; gap: 2px; }
   .billet .embarq { display: none; }
+  .billet .infos { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
 }
+@media (max-width: 380px) { .billet .corps { grid-template-columns: 78px minmax(0,1fr); } .billet .infos { grid-template-columns: 1fr; gap: 5px; } .billet .infos .large { order: 0; } }
 @media (prefers-reduced-motion: reduce) { .billet, .billet .talon, .billet .avion::after { transition: none; } }
 
 #menu:not(.fond) a { text-shadow: 0 1px 10px rgba(0,0,0,0.45); }
