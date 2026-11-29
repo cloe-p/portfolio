@@ -18,7 +18,8 @@ main > section[id] { scroll-margin-top: 80px; }
 .hero h1 span { display: inline-block; will-change: transform; }
 .hero .qui { position: absolute; top: calc(50% - clamp(56px, 11vw, 180px) * 0.5 - 46px); left: 0; right: 0; text-align: center; z-index: 3; color: var(--lilas); font-weight: 500; margin: 0; opacity: var(--q, 1); }
 .hero .bas { position: absolute; bottom: clamp(40px, 8vh, 80px); left: var(--m); right: var(--m); z-index: 3; display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; opacity: var(--o, 0); pointer-events: var(--pe, none); }
-.hero p.acc { font-size: clamp(18px, 1.7vw, 22px); max-width: 34ch; margin: 0; color: #ecebe7; }
+.hero p.acc { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; max-width: 48ch; margin: 0; color: #ecebe7; }
+.hero p.acc .clin { color: var(--lilas); }
 .hero .bas .qui2 { color: var(--lilas); font-weight: 500; margin: 0 0 10px; }
 .hero .indice { position: absolute; bottom: 26px; left: 50%; translate: -50% 0; z-index: 3; color: var(--doux); font-size: 14px; opacity: var(--q, 1); }
 @media (max-width: 700px) { .hero h1 { flex-direction: column; align-items: center; gap: 0; line-height: 0.95; } .hero .cadre img { object-position: 50% 40%; } .hero .cadre { width: calc(62vw + var(--p) * 38vw); height: calc(42svh + var(--p) * 58svh); } }
@@ -128,8 +129,8 @@ main > section[id] { scroll-margin-top: 80px; }
       <div class="cadre"><img src="assets/img/moi/cloe-atlas.webp" alt="Cloé et Atlas, son berger australien, devant les sommets des Dolomites"></div>
       <h1><span id="hg">Hey,</span><span id="hd">c'est Cloé.</span></h1>
       <div class="bas">
-        <div><p class="qui2">Communication, contenu &amp; communauté · Toulouse</p><p class="acc">Je fais grandir les marques et leurs communautés : sur les réseaux, en print et sur le terrain.</p></div>
-        <div class="btns"><a class="b plein" href="#projets">Voir mes projets</a><a class="b ligne" href="#contact">Me contacter</a></div>
+        <div><p class="qui2">Communication · Contenu · Communauté</p><p class="acc">Si tu es là, c'est sûrement que tu cherches quelqu'un pour ta communication.<br>Ça tombe bien&nbsp;: je cherche mon prochain poste.<br><span class="clin">(Coïncidence&nbsp;? Je ne crois pas.)</span></p></div>
+        <div class="btns"><a class="b plein" href="#projets">Voir mes projets</a><a class="b ligne" href="#contact">On en parle ?</a></div>
       </div>
       <p class="indice" aria-hidden="true">Descends ↓</p>
     </div>
