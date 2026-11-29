@@ -108,6 +108,7 @@ video.reel { width: 100%; border-radius: 14px; background: #000; }
 .suivant div { position: relative; padding: clamp(28px, 4vw, 50px); display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; }
 .suivant span { color: #dad8d3; }
 .suivant h2 { font-size: clamp(44px, 7vw, 100px); margin-top: 8px; }
+@media (max-width: 640px) { .suivant, .suivant div { min-height: 210px; } .suivant div { padding: 22px 22px 24px; } .suivant h2 { font-size: 38px; margin-top: 4px; } .suivant img { object-position: center 75%; } }
 
 /* visionneuse */
 dialog.vue { border: 0; padding: 0; background: transparent; max-width: 94vw; max-height: 92vh; }
