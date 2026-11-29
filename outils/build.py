@@ -550,6 +550,14 @@ video.reel.paysage { aspect-ratio: 16 / 9; }
 .onglets button small { font-weight: 500; opacity: 0.7; margin-left: 4px; }
 .onglets button[aria-pressed="true"] { background: var(--lilas); color: var(--nuit); }
 .barre-labo .filtres button { padding: 7px 14px; font-size: 14px; }
+@media (max-width: 640px) {
+  .barre-labo { gap: 10px; padding: 10px 0 12px; margin-bottom: 30px; }
+  .onglets { display: flex; width: 100%; padding: 3px; }
+  .onglets button { flex: 1; font-size: 14px; padding: 8px 6px; }
+  .barre-labo .filtres { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: calc(100% + 2 * var(--m)); margin: 0 calc(-1 * var(--m)); padding: 0 var(--m); scroll-padding-inline: var(--m); -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--m), #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--m), #000 calc(100% - 40px), transparent); }
+  .barre-labo .filtres::-webkit-scrollbar { display: none; }
+  .barre-labo .filtres button { flex: none; min-height: 0; padding: 7px 13px; font-size: 13.5px; white-space: nowrap; }
+}
 .aucun { color: var(--doux); padding: 40px 0; }
 .chapitre { margin: 10px 0 60px; }
 .chapitre span { display: inline-block; font-size: 14px; color: var(--doux); border: 1px solid var(--ligne); border-radius: 999px; padding: 4px 12px; }
