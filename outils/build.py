@@ -17,6 +17,17 @@ def head(titre, desc, extra_css="", classe=""):
 <meta name="theme-color" content="#0d0e11">
 <title>{E(titre)} · Cloé Pérot</title>
 <meta name="description" content="{E(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cloé Pérot">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="{E(titre)} · Cloé Pérot">
+<meta property="og:description" content="{E(desc)}">
+<meta property="og:url" content="https://cloe-p.github.io/portfolio/">
+<meta property="og:image" content="https://cloe-p.github.io/portfolio/assets/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hey, c'est Cloé. Portfolio communication.">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/projet.css">
 {('<style>' + extra_css + '</style>') if extra_css else ''}
