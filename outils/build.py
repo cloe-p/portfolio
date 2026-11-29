@@ -232,7 +232,7 @@ cc = "".join(f"<div><small>{k}</small><em>{g}</em><strong>{n}</strong><p>{u} en 
 tsr += bloc("communaute", "Communauté",
             ["Instagram, Strava, TikTok, le groupe WhatsApp… j'ai fait vivre chaque canal avec la même énergie, et la communauté a suivi&nbsp;!"],
             f"""<div class="cartes">{cc}</div>
-      <div class="g g2" style="align-items:center">
+      <div class="g g2 run-duo" style="align-items:center">
         <div class="encart"><h3>Coureurs par run</h3><div class="stats"><div><strong>3 → ~50</strong><span>des 3 premiers coureurs à environ 50 en moyenne</span></div><div><strong class="n"><span data-c="110">110</span>+</strong><span>sur les gros événements</span></div></div></div>
         {z(T + "ph_bridge.webp", "Coureurs sur le pont Saint-Pierre", "", "aspect-ratio:4/3;object-fit:cover;object-position:50% 75%")}
       </div>""")

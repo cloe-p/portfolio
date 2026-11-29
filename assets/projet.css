@@ -67,6 +67,9 @@ video.reel { width: 100%; border-radius: 14px; background: #000; }
 .stats { display: flex; flex-wrap: wrap; gap: clamp(22px, 4vw, 56px); }
 .stats strong { display: block; font-size: clamp(40px, 4.4vw, 62px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--lilas); }
 .stats span { color: var(--doux); font-size: 15px; }
+.stats strong span { font-size: inherit; color: inherit; }
+.stats > div > span { display: block; margin-top: 8px; line-height: 1.45; }
+@media (max-width: 640px) { .run-duo { grid-template-columns: 1fr; row-gap: 20px; } .run-duo .stats { gap: 26px; } .run-duo .stats strong { font-size: 44px; } }
 .pastilles { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 0; }
 .pastilles li { border: 1px solid var(--ligne); border-radius: 999px; padding: 7px 15px; font-size: 15px; }
 .etapes { display: grid; grid-template-columns: repeat(var(--n, 5), 1fr); gap: 10px; list-style: none; padding: 0; margin: 0; counter-reset: e; }
