@@ -282,7 +282,8 @@ main > section[id] { scroll-margin-top: 80px; }
 const menu = document.getElementById('menu');
 let finHero = document.getElementById('haut').offsetHeight - 90, fondMenu = null;
 const etatMenu = () => { const f = scrollY > finHero; if (f !== fondMenu) { fondMenu = f; menu.classList.toggle('fond', f); } };
-addEventListener('resize', () => { finHero = document.getElementById('haut').offsetHeight - 90; etatMenu(); });
+let largeurMenu = innerWidth;
+addEventListener('resize', () => { if (innerWidth === largeurMenu) return; largeurMenu = innerWidth; finHero = document.getElementById('haut').offsetHeight - 90; etatMenu(); });
 addEventListener('scroll', etatMenu, { passive: true }); etatMenu();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
 document.querySelectorAll('.apparait').forEach(el => io.observe(el));
@@ -321,10 +322,11 @@ document.querySelectorAll('.apparait').forEach(el => io.observe(el));
     let clic = null;
     const boutons = () => { const f = scrollY > haut0 + course * 0.84; if (f !== clic) { clic = f; bas.style.pointerEvents = f ? 'auto' : 'none'; } };
     haut0 = hero.offsetTop; course = Math.max(1, hero.offsetHeight - colle.offsetHeight);
-    addEventListener('resize', () => { haut0 = hero.offsetTop; course = Math.max(1, hero.offsetHeight - colle.offsetHeight); boutons(); });
+    let largeurH = innerWidth;
+    addEventListener('resize', () => { if (innerWidth === largeurH) return; largeurH = innerWidth; haut0 = hero.offsetTop; course = Math.max(1, hero.offsetHeight - colle.offsetHeight); boutons(); });
     addEventListener('scroll', boutons, { passive: true }); boutons();
   } else
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', zoom, { passive: true }); addEventListener('resize', mesure); addEventListener('load', mesure); mesure(); }
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let largeurZ = innerWidth; addEventListener('scroll', zoom, { passive: true }); addEventListener('resize', () => { if (innerWidth !== largeurZ) { largeurZ = innerWidth; mesure(); } }); addEventListener('load', mesure); mesure(); }
 }
 const defile = document.getElementById('defile');
 const puces = [...defile.querySelectorAll('span')];
@@ -340,10 +342,13 @@ defile.addEventListener('mouseleave', () => { puces.forEach(p => p.style.setProp
 {
   const piste = document.querySelector('.piste-labo'), colle = piste.firstElementChild, rail = document.getElementById('rail'), j = piste.querySelector('.jauge i');
   const calme = matchMedia('(prefers-reduced-motion: reduce)');
-  let dist = 0;
-  const mesure = () => { if (calme.matches) { piste.style.height = ''; rail.style.transform = ''; return; } dist = Math.max(0, rail.scrollWidth - rail.clientWidth); piste.style.height = (colle.offsetHeight + dist) + 'px'; maj(); };
-  const maj = () => { if (calme.matches) return; const p = dist ? Math.min(1, Math.max(0, -piste.getBoundingClientRect().top / dist)) : 0; rail.style.transform = `translateX(${-p * dist}px)`; j.style.scale = `${p} 1`; colle.style.setProperty('--h', Math.max(0, 1 - p * 3).toFixed(2)); };
-  addEventListener('scroll', maj, { passive: true }); addEventListener('resize', mesure); addEventListener('load', mesure); mesure();
+  let dist = 0, haut = 0, avant = -1, att = false, largeur = innerWidth;
+  const mesure = () => { if (calme.matches) { piste.style.height = ''; rail.style.transform = ''; return; } dist = Math.max(0, rail.scrollWidth - rail.clientWidth); piste.style.height = (colle.offsetHeight + dist) + 'px'; haut = piste.getBoundingClientRect().top + scrollY; avant = -1; dessine(); };
+  // calcul une seule fois par image, et rien du tout tant que le labo n'est pas à l'écran
+  const dessine = () => { att = false; const p = dist ? Math.min(1, Math.max(0, (scrollY - haut) / dist)) : 0; if (p === avant) return; avant = p; rail.style.transform = `translate3d(${-p * dist}px,0,0)`; j.style.scale = `${p} 1`; colle.style.setProperty('--h', Math.max(0, 1 - p * 3).toFixed(2)); };
+  const maj = () => { if (calme.matches || att) return; att = true; requestAnimationFrame(dessine); };
+  // sur iPhone, la barre d'adresse qui se replie déclenche un « resize » : on ne recalcule que si la largeur change
+  addEventListener('scroll', maj, { passive: true }); addEventListener('resize', () => { if (innerWidth !== largeur) { largeur = innerWidth; mesure(); } }); addEventListener('load', mesure); mesure();
 }
 </script>
 <script>
