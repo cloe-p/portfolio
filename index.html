@@ -26,9 +26,10 @@ main > section[id] { scroll-margin-top: 80px; }
 /* ouverture */
 .hero { position: relative; height: 240vh; }
 .hero .colle { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
-.hero .cadre { --p: 0; position: absolute; width: calc(28vw + var(--p) * 72vw); height: calc(36svh + var(--p) * 64svh); min-width: 230px; border-radius: calc(28px * (1 - var(--p))); overflow: hidden; }
-.hero .cadre::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--nuit) 55%, transparent) 55%, var(--nuit)); opacity: var(--p); pointer-events: none; }
-.hero .cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%; scale: calc(1.25 - var(--p) * 0.25); filter: brightness(calc(1 - var(--p) * 0.15)); }
+.hero .cadre { --p: 0; position: absolute; width: calc(28vw + var(--p) * 72vw); height: calc(36svh + var(--p) * 64svh); min-width: 230px; border-radius: calc(28px * (1 - var(--p))); overflow: hidden; contain: layout paint; transform: translateZ(0); }
+.hero .cadre::after { content: ""; position: absolute; z-index: 1; inset: auto 0 0 0; height: 45%; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--nuit) 55%, transparent) 55%, var(--nuit)); opacity: var(--p); pointer-events: none; }
+.hero .cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%; scale: calc(1.25 - var(--p) * 0.25); will-change: scale; backface-visibility: hidden; }
+.hero .cadre::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #000; opacity: calc(var(--p) * 0.15); pointer-events: none; }
 .hero h1 { position: relative; z-index: 3; font-size: clamp(56px, 11vw, 180px); display: flex; gap: 0.25em; white-space: nowrap; }
 .hero h1 span { display: inline-block; will-change: transform; }
 .hero .qui { position: absolute; top: calc(50% - clamp(56px, 11vw, 180px) * 0.5 - 46px); left: 0; right: 0; text-align: center; z-index: 3; color: var(--lilas); font-weight: 500; margin: 0; opacity: var(--q, 1); }
@@ -172,7 +173,7 @@ main > section[id] { scroll-margin-top: 80px; }
 <main>
   <div class="hero" id="haut">
     <div class="colle">
-      <div class="cadre"><img src="assets/img/moi/cloe-grenade.webp" alt="Cloé de dos sous une arche, face à la vue sur Grenade"></div>
+      <div class="cadre"><img src="assets/img/moi/cloe-grenade.webp" fetchpriority="high" decoding="async" alt="Cloé de dos sous une arche, face à la vue sur Grenade"></div>
       <h1><span id="hg">Hey,</span><span id="hd">c'est Cloé.</span></h1>
       <div class="bas">
         <div><p class="qui2"><span class="pastille-dispo" aria-hidden="true"></span>Disponible</p><p class="acc">Si tu es là, c'est sûrement que tu cherches quelqu'un pour ta communication.<br>Ça tombe bien&nbsp;: je cherche mon prochain poste.<br><span class="clin">(Coïncidence&nbsp;? Je ne crois pas.)</span></p></div>
@@ -248,28 +249,33 @@ main > section[id] { scroll-margin-top: 80px; }
 <script src="assets/i18n.js"></script>
 <script>
 const menu = document.getElementById('menu');
-const finHero = () => document.getElementById('haut').offsetHeight - 90;
-const etatMenu = () => menu.classList.toggle('fond', scrollY > finHero());
+let finHero = document.getElementById('haut').offsetHeight - 90, fondMenu = null;
+const etatMenu = () => { const f = scrollY > finHero; if (f !== fondMenu) { fondMenu = f; menu.classList.toggle('fond', f); } };
+addEventListener('resize', () => { finHero = document.getElementById('haut').offsetHeight - 90; etatMenu(); });
 addEventListener('scroll', etatMenu, { passive: true }); etatMenu();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); io.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
 document.querySelectorAll('.apparait').forEach(el => io.observe(el));
 {
   const hero = document.getElementById('haut'), cadre = hero.querySelector('.cadre'), colle = hero.querySelector('.colle');
   const hg = document.getElementById('hg'), hd = document.getElementById('hd');
-  const zoom = () => {
-    const r = hero.getBoundingClientRect();
-    const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
-    cadre.style.setProperty('--p', p.toFixed(3));
-    const e = Math.min(1, p * 1.6), mob = innerWidth < 700;
-    hg.style.transform = mob ? `translateX(${-e * 75}vw)` : `translateX(${-e * 22}vw)`;
-    hd.style.transform = mob ? `translateX(${e * 75}vw)` : `translateX(${e * 22}vw)`;
+  let haut0 = 0, course = 1, mob = false, att = false, avant = -1;
+  const mesure = () => { haut0 = hero.offsetTop; course = Math.max(1, hero.offsetHeight - colle.offsetHeight); mob = innerWidth < 700; avant = -1; dessine(); };
+  const dessine = () => {
+    att = false;
+    const p = Math.min(1, Math.max(0, (scrollY - haut0) / course));
+    if (Math.abs(p - avant) < 0.0005) return; avant = p;
+    cadre.style.setProperty('--p', p.toFixed(4));
+    const e = Math.min(1, p * 1.6);
+    hg.style.transform = mob ? `translate3d(${-e * 75}vw,0,0)` : `translate3d(${-e * 22}vw,0,0)`;
+    hd.style.transform = mob ? `translate3d(${e * 75}vw,0,0)` : `translate3d(${e * 22}vw,0,0)`;
     const t = (1 - Math.max(0, p - 0.5) * 2.4);
     hg.style.opacity = hd.style.opacity = Math.max(0, t).toFixed(2);
     colle.style.setProperty('--q', Math.max(0, 1 - p * 4).toFixed(2));
     const o = Math.max(0, (p - 0.68) / 0.32);
     colle.style.setProperty('--o', o.toFixed(2)); colle.style.setProperty('--pe', o > 0.5 ? 'auto' : 'none');
   };
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', zoom, { passive: true }); addEventListener('resize', zoom); zoom(); }
+  const zoom = () => { if (!att) { att = true; requestAnimationFrame(dessine); } };
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { addEventListener('scroll', zoom, { passive: true }); addEventListener('resize', mesure); addEventListener('load', mesure); mesure(); }
 }
 const defile = document.getElementById('defile');
 const puces = [...defile.querySelectorAll('span')];
