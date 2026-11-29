@@ -13,7 +13,7 @@ main > section[id] { scroll-margin-top: 80px; }
 .hero .colle { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; }
 .hero .cadre { --p: 0; position: absolute; width: calc(28vw + var(--p) * 72vw); height: calc(36svh + var(--p) * 64svh); min-width: 230px; border-radius: calc(28px * (1 - var(--p))); overflow: hidden; }
 .hero .cadre::after { content: ""; position: absolute; inset: auto 0 0 0; height: 45%; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--nuit) 55%, transparent) 55%, var(--nuit)); opacity: var(--p); pointer-events: none; }
-.hero .cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; scale: calc(1.25 - var(--p) * 0.25); filter: brightness(calc(1 - var(--p) * 0.45)); }
+.hero .cadre img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 45%; scale: calc(1.25 - var(--p) * 0.25); filter: brightness(calc(1 - var(--p) * 0.45)); }
 .hero h1 { position: relative; z-index: 3; font-size: clamp(56px, 11vw, 180px); display: flex; gap: 0.25em; white-space: nowrap; }
 .hero h1 span { display: inline-block; will-change: transform; }
 .hero .qui { position: absolute; top: calc(50% - clamp(56px, 11vw, 180px) * 0.5 - 46px); left: 0; right: 0; text-align: center; z-index: 3; color: var(--lilas); font-weight: 500; margin: 0; opacity: var(--q, 1); }
@@ -26,7 +26,7 @@ main > section[id] { scroll-margin-top: 80px; }
 @keyframes dispo { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.8); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pastille-dispo::after { animation: none; } }
 .hero .indice { position: absolute; bottom: 26px; left: 50%; translate: -50% 0; z-index: 3; color: var(--doux); font-size: 14px; opacity: var(--q, 1); }
-@media (max-width: 700px) { .hero h1 { flex-direction: column; align-items: center; gap: 0; line-height: 0.95; } .hero .cadre img { object-position: 50% 40%; } .hero .cadre { width: calc(62vw + var(--p) * 38vw); height: calc(42svh + var(--p) * 58svh); } }
+@media (max-width: 700px) { .hero h1 { flex-direction: column; align-items: center; gap: 0; line-height: 0.95; } .hero .cadre img { object-position: 64% 50%; } .hero .cadre { width: calc(62vw + var(--p) * 38vw); height: calc(42svh + var(--p) * 58svh); } }
 @media (prefers-reduced-motion: reduce) { .hero { height: auto; } .hero .colle { position: relative; } .hero .cadre { --p: 1 !important; } .hero .bas { --o: 1 !important; --pe: auto !important; } .hero h1, .hero .qui, .hero .indice { display: none; } }
 /* sections */
 .defile { --x: -999px; --y: -999px; position: relative; display: grid; gap: 12px; padding: 8px 0; overflow: hidden; margin-inline: calc(-1 * var(--m)); mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); background: radial-gradient(240px circle at var(--x) var(--y), color-mix(in srgb, var(--lilas) 14%, transparent), transparent 70%); }
@@ -130,7 +130,7 @@ main > section[id] { scroll-margin-top: 80px; }
 <main>
   <div class="hero" id="haut">
     <div class="colle">
-      <div class="cadre"><img src="assets/img/moi/cloe-atlas.webp" alt="Cloé et Atlas, son berger australien, devant les sommets des Dolomites"></div>
+      <div class="cadre"><img src="assets/img/moi/cloe-grenade.webp" alt="Cloé de dos sous une arche, face à la vue sur Grenade"></div>
       <h1><span id="hg">Hey,</span><span id="hd">c'est Cloé.</span></h1>
       <div class="bas">
         <div><p class="qui2"><span class="pastille-dispo" aria-hidden="true"></span>Disponible</p><p class="acc">Si tu es là, c'est sûrement que tu cherches quelqu'un pour ta communication.<br>Ça tombe bien&nbsp;: je cherche mon prochain poste.<br><span class="clin">(Coïncidence&nbsp;? Je ne crois pas.)</span></p></div>
