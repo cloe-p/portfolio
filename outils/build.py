@@ -66,7 +66,7 @@ def pied(suivant=None):
   <div class="fondtexte" aria-hidden="true">Communication · Contenu · Communauté · Communication · Contenu · Communauté ·&nbsp;</div>
   <svg class="tampon" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="cercle" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#cercle" textLength="360" lengthAdjust="spacingAndGlyphs">DISPO POUR UN CAFÉ · EN VRAI OU EN VISIO ·</textPath></text></svg>
   <h2>On en parle ?</h2>
-  <div class="btns"><a class="b plein" href="mailto:cloe.perot@icloud.com">cloe.perot@icloud.com</a><a class="b ligne" href="#" title="Bientôt disponible">Télécharger mon CV</a><a class="b ligne" href="https://www.linkedin.com/in/cloeperot/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  <div class="btns"><a class="b plein" href="mailto:cloe.perot@icloud.com">cloe.perot@icloud.com</a><a class="b ligne" href="assets/cv/CV_Cloe_Perot.pdf" data-cv>Mon CV</a><a class="b ligne" href="https://www.linkedin.com/in/cloeperot/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <small>&copy; 2026 Cloé Pérot. Fait main, avec beaucoup de matcha. <span class="droits">Tous droits réservés.</span></small>
 </footer>
 
