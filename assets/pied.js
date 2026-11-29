@@ -37,7 +37,7 @@ document.addEventListener('dragstart', e => { if (e.target.closest('img, video, 
     d.innerHTML = `<div class="fen-cv-boite">
       <button type="button" class="fen-cv-x" aria-label="${T('Fermer')}">×</button>
       <div class="fen-cv-tete"><span class="fen-cv-tag">${T('Version ATS')}</span><h2 id="fen-cv-titre">${T('Mon CV')}</h2>
-      <p>${T("C'est mon CV ATS : sobre et sans fioritures, pour être bien lu par les logiciels de recrutement. Les couleurs, les visuels et les projets, c'est tout le reste du site !")}</p></div>
+      <p>${T("Mon CV au format ATS, en PDF.")}</p></div>
       <div class="fen-cv-page"><img src="assets/cv/cv-apercu.webp" alt="${T('Aperçu du CV de Cloé Pérot')}" loading="lazy"></div>
       <div class="fen-cv-btns"><a class="b plein" href="${pdf}" download="CV_Cloe_Perot.pdf">${T('Télécharger le PDF')}</a><a class="b ligne" href="${pdf}" target="_blank" rel="noopener">${T('Ouvrir dans un onglet')}</a></div>
     </div>`;
