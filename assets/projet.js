@@ -109,3 +109,18 @@ document.querySelectorAll('.caro').forEach(c => {
   p.addEventListener('keydown', e => { if (e.key === 'ArrowRight') d.click(); if (e.key === 'ArrowLeft') g.click(); });
   p.addEventListener('scroll', maj, { passive: true }); maj();
 });
+
+// galeries défilantes sur téléphone : des petits points qui montrent qu'on peut glisser
+document.querySelectorAll('.g3, .g4, .g5').forEach(g => {
+  const items = [...g.children]; if (items.length < 2) return;
+  const pts = document.createElement('div'); pts.className = 'points-g'; pts.setAttribute('aria-hidden', 'true');
+  pts.innerHTML = items.map(() => '<i></i>').join(''); g.after(pts);
+  const maj = () => {
+    if (g.scrollWidth <= g.clientWidth + 4) { pts.style.display = 'none'; return; } pts.style.display = '';
+    const c = g.scrollLeft + g.clientWidth / 2; let k = 0, d = 1e9;
+    items.forEach((it, i) => { const m = it.offsetLeft + it.offsetWidth / 2 - g.offsetLeft; const e = Math.abs(m - c); if (e < d) { d = e; k = i; } });
+    if (g.scrollLeft < 8) k = 0; if (g.scrollLeft + g.clientWidth >= g.scrollWidth - 8) k = items.length - 1;
+    [...pts.children].forEach((p, i) => p.classList.toggle('on', i === k));
+  };
+  g.addEventListener('scroll', maj, { passive: true }); addEventListener('resize', maj); addEventListener('load', maj); maj();
+});

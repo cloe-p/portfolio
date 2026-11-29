@@ -307,3 +307,12 @@ body.tsr .ouv img.sticker-ouv { left: 31%; top: 13%; width: clamp(80px, 10vw, 15
 .rangee .vide { flex: var(--r) 1 0; }
 @media (max-width: 640px) { .duo-print .vide { display: none; } .duo-print figure { flex-basis: 100% !important; } }
 @media (max-width: 640px) { .g4 { grid-auto-columns: max-content; } .g4 > figure { width: 58vw; } .g4 > figure:has(.ratio-916) { width: calc(58vw * 0.703); } }
+
+.sur-tel { display: none; }
+@media (hover: none), (max-width: 640px) { .sur-ordi { display: none; } .sur-tel { display: inline; } }
+.points-g { display: none; }
+@media (max-width: 640px) {
+  .points-g { display: flex; justify-content: center; gap: 6px; margin: 2px 0 4px; }
+  .points-g i { width: 6px; height: 6px; border-radius: 99px; background: rgba(255,255,255,.22); transition: width .3s, background .3s; }
+  .points-g i.on { width: 18px; background: var(--lilas); }
+}
