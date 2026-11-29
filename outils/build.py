@@ -235,13 +235,6 @@ tsr += bloc("communaute", "Communauté",
       <div class="g g2" style="align-items:center">
         <div class="encart"><h3>Coureurs par run</h3><div class="stats"><div><strong>3 → ~50</strong><span>des 3 premiers coureurs à environ 50 en moyenne</span></div><div><strong class="n"><span data-c="110">110</span>+</strong><span>sur les gros événements</span></div></div></div>
         {z(T + "ph_bridge.webp", "Coureurs sur le pont Saint-Pierre", "", "aspect-ratio:4/3;object-fit:cover;object-position:50% 75%")}
-      </div>
-      <div class="encart"><h3>Stratégie des moyens</h3>
-        <div class="colonnes">
-          <div><h3>Owned</h3><ul><li>Instagram, TikTok</li><li>Strava, Threads</li><li>WhatsApp, biosite</li><li>Google Business</li></ul></div>
-          <div><h3>Earned</h3><ul><li>Partenaires</li><li>Bouche à oreille</li><li>Relais des coureurs</li><li>UGC, presse</li></ul></div>
-          <div><h3>Paid</h3><ul><li>Site internet</li><li>Merch</li></ul></div>
-        </div>
       </div>""")
 tsr += pied(("community-manager.html", "assets/img/cm/salon-deco.webp", "De Fil en Déco, O'ptimôme &amp; CFM Radio", "center 50%"))
 open("toulouse-social-run.html", "w").write(tsr)
