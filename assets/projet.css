@@ -18,7 +18,8 @@
 .chiffres span { color: var(--doux); font-size: 15px; display: block; margin-top: 8px; }
 .domaines { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 34px 0 0; }
 .domaines li { border: 1px solid var(--ligne); border-radius: 999px; padding: 7px 15px; font-size: 15px; color: #dad8d3; }
-@media (max-width: 900px) { .intro { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .intro { grid-template-columns: 1fr; gap: 56px; } }
+@media (max-width: 640px) { .intro p.grand { font-size: 20px; line-height: 1.5; } .domaines { margin-top: 40px; gap: 7px; } .domaines li { font-size: 13.5px; padding: 6px 12px; } .chiffres div { padding: 20px 18px; } .chiffres strong { font-size: 38px; } .chiffres span { font-size: 14px; } }
 
 /* sous-menu */
 .sommaire { position: sticky; top: 62px; z-index: 9; margin-top: clamp(70px, 9vw, 110px); background: color-mix(in srgb, var(--nuit) 88%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-block: 1px solid var(--ligne); }
