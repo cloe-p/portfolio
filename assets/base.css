@@ -112,7 +112,7 @@ dialog.vue .nav, .caro-bt, .fermer, .son-bt { cursor: pointer; }
 /* fenêtre du CV */
 dialog.fen-cv { border: 0; padding: 0; background: transparent; color: var(--texte); max-width: min(760px, 94vw); width: 100%; max-height: 92svh; }
 dialog.fen-cv::backdrop { background: rgba(5,5,7,0.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.fen-cv-boite { position: relative; background: var(--carte); border: 1px solid var(--ligne); border-radius: 26px; padding: clamp(22px, 4vw, 36px); display: grid; gap: 20px; max-height: 92svh; overflow: auto; }
+.fen-cv-boite { position: relative; background: #0d0e11; border: 1px solid var(--ligne); border-radius: 26px; padding: clamp(22px, 4vw, 36px); display: grid; gap: 20px; max-height: 92svh; overflow: auto; }
 .fen-cv-x { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.1); color: var(--texte); font: 700 22px/1 "Bricolage", sans-serif; cursor: pointer; }
 .fen-cv-x:hover { background: var(--lilas); color: var(--nuit); }
 .fen-cv-tag { display: inline-block; font-size: 13px; font-weight: 600; color: var(--nuit); background: var(--lilas); border-radius: 99px; padding: 4px 12px; }
