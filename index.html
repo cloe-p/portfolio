@@ -79,7 +79,7 @@ main > section[id] { scroll-margin-top: 80px; }
 .rail .tout a:hover .v { background: var(--lilas); color: var(--nuit); }
 .rail .tout i { display: block; font-style: normal; margin-top: 12px; font-size: 28px; }
 .piste-labo { position: relative; }
-.colle-labo { position: sticky; top: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; overflow: hidden; margin: 0 calc(-1 * var(--m)); padding: 80px var(--m) 40px; }
+.colle-labo { position: sticky; top: 0; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; overflow: hidden; margin: 0 calc(-1 * var(--m)); padding: max(90px, calc((100vh - 640px) / 2)) var(--m) 20px; }
 .piste-labo .rail { overflow: visible; scroll-snap-type: none; will-change: transform; }
 .bas-labo { display: flex; align-items: center; gap: 16px; margin-top: 30px; }
 .bas-labo .jauge { margin-top: 0; }
@@ -87,6 +87,7 @@ main > section[id] { scroll-margin-top: 80px; }
 .astuce-labo b { display: inline-block; color: var(--lilas); animation: rebond-labo 1.6s ease-in-out infinite; }
 @keyframes rebond-labo { 50% { transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .astuce-labo { display: none; } }
+#labo { padding-top: 0; } #apropos { padding-top: clamp(56px, 6vw, 90px); }
 @media (max-width: 700px) { #labo { padding-top: 0; } .colle-labo { justify-content: flex-start; padding-top: 90px; padding-bottom: 10px; min-height: 0; } #apropos { padding-top: 56px; } }
 .jauge { height: 3px; background: var(--ligne); border-radius: 3px; margin-top: 30px; width: 200px; overflow: hidden; }
 .jauge i { display: block; height: 100%; background: var(--lilas); transform-origin: left; scale: 0 1; }
