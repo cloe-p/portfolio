@@ -50,7 +50,7 @@ section > h2 { font-size: clamp(42px, 5.6vw, 76px); margin-bottom: 38px; }
 footer { margin-top: clamp(50px, 6vw, 80px); border-top: 1px solid var(--ligne); padding: clamp(56px, 6vw, 80px) var(--m) 40px; }
 footer h2 { font-size: clamp(56px, 10vw, 150px); margin-bottom: 36px; }
 footer small { display: block; margin-top: 44px; color: #7e7c78; }
-footer small .droits { margin-left: 6px; }
+footer small .droits { margin-left: 0; }
 @media (max-width: 640px) { footer small .droits { display: block; margin: 4px 0 0; } }
 
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } .apparait { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
