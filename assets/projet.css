@@ -297,10 +297,11 @@ body.tsr .ouv img.sticker-ouv { left: 31%; top: 13%; width: clamp(80px, 10vw, 15
 .caro.nu.paysage .caro-piste img { aspect-ratio: 1748 / 1240; }
 .carte-devient { max-width: 640px; margin: 10px 0 30px; }
 
-.duo-print { display: grid; grid-template-columns: 279px 139px 139px; gap: 14px; align-items: start; margin: 10px 0 30px; }
 .duo-print .carte-devient { max-width: none; margin: 0; }
 .duo-print figcaption { font-size: 14px; }
-@media (max-width: 640px) { .duo-print { grid-template-columns: 1fr; } }
 
 .ordonnance img { width: 100%; aspect-ratio: 704 / 1000; object-fit: cover; border-radius: 14px; display: block; }
-@media (max-width: 900px) { .duo-print { grid-template-columns: 2fr 1fr 1fr; } }
+
+.duo-print { margin: 10px 0 30px; }
+.rangee .vide { flex: var(--r) 1 0; }
+@media (max-width: 640px) { .duo-print .vide { display: none; } .duo-print figure { flex-basis: 100% !important; } }
