@@ -269,17 +269,18 @@ body.tsr .ouv img.sticker-ouv { left: 31%; top: 13%; width: clamp(80px, 10vw, 15
 @media (max-width: 900px) { .pq-paquet { height: auto; display: grid; gap: 20px; } .pq-carte { position: static; width: auto; translate: none !important; } .pq-carte.v { order: -1; } .pq-carte.n { order: 1; } }
 @media (prefers-reduced-motion: reduce) { .pq-carte { transition: none; } }
 
-/* Mes spécialités : pilules */
-.spe-pils { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 46px; }
-.spe-pil { position: relative; display: inline-flex; align-items: center; gap: 12px; border: 1px solid var(--ligne); border-radius: 999px; padding: 11px 22px 11px 13px; cursor: default; opacity: 0; translate: 0 16px; transition: background .35s, border-color .35s, color .35s, opacity .6s var(--d), translate .6s cubic-bezier(.2,.8,.2,1) var(--d); }
+/* Mes spécialités : pilules + légende */
+.spe-pils { display: flex; flex-wrap: wrap; gap: 10px; }
+.spe-pil { all: unset; box-sizing: border-box; display: inline-flex; align-items: center; gap: 12px; border: 1px solid var(--ligne); border-radius: 999px; padding: 11px 22px 11px 13px; cursor: pointer; opacity: 0; translate: 0 16px; transition: background .35s, border-color .35s, color .35s, opacity .6s var(--d), translate .6s cubic-bezier(.2,.8,.2,1) var(--d); }
 .spe-pils.vu .spe-pil { opacity: 1; translate: 0 0; }
 .spe-ic { width: 28px; height: 28px; flex-shrink: 0; color: var(--lilas); fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: color .35s, rotate .5s cubic-bezier(.34,1.56,.64,1); }
 .spe-pil b { font-size: clamp(16px, 1.4vw, 20px); letter-spacing: -0.03em; white-space: nowrap; }
-.spe-pil span { position: absolute; left: 50%; top: calc(100% + 8px); translate: -50% -6px; z-index: 3; background: var(--texte); color: var(--nuit); border-radius: 12px; padding: 7px 13px; font-size: 14px; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .25s, translate .35s cubic-bezier(.2,.8,.2,1); box-shadow: 0 10px 24px rgba(0,0,0,.4); }
-.spe-pil span::before { content: ""; position: absolute; left: 50%; top: -5px; width: 10px; height: 10px; background: inherit; translate: -50% 0; rotate: 45deg; border-radius: 2px; }
-.spe-pil span i { font-style: normal; position: relative; }
-.spe-pil:hover { background: var(--lilas); border-color: var(--lilas); color: var(--nuit); }
-.spe-pil:hover .spe-ic { color: var(--nuit); rotate: -12deg; }
-.spe-pil:hover span { opacity: 1; translate: -50% 0; }
-@media (hover: none), (max-width: 560px) { .spe-pils { padding-bottom: 0; } .spe-pil { display: grid; grid-template-columns: 28px 1fr; column-gap: 12px; row-gap: 2px; border-radius: 20px; width: 100%; } .spe-pil b { white-space: normal; } .spe-pil span { position: static; grid-column: 2; translate: none; opacity: 1; background: none; box-shadow: none; padding: 0; color: var(--doux); white-space: normal; } .spe-pil span::before { display: none; } .spe-pil:hover span { color: #2c3322; translate: none; } }
+.spe-pil.on { background: var(--lilas); border-color: var(--lilas); color: var(--nuit); }
+.spe-pil.on .spe-ic { color: var(--nuit); rotate: -12deg; }
+.spe-pil:focus-visible { outline: 2px solid var(--lilas); outline-offset: 3px; }
+.spe-leg { margin: 24px 0 0; min-height: 34px; display: flex; align-items: center; gap: 12px; font-size: clamp(17px, 1.6vw, 20px); }
+.spe-leg span { color: var(--lilas); font-weight: 700; }
+.spe-leg i { font-style: normal; color: var(--texte); display: inline-block; transition: opacity .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
+.spe-leg i.bouge { opacity: 0; transform: translateY(8px); }
+@media (max-width: 560px) { .spe-pil b { white-space: normal; } }
 @media (prefers-reduced-motion: reduce) { .spe-pil { opacity: 1; translate: none; } }
