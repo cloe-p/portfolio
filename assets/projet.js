@@ -111,7 +111,7 @@ document.querySelectorAll('.caro').forEach(c => {
 });
 
 // galeries défilantes sur téléphone : des petits points qui montrent qu'on peut glisser
-document.querySelectorAll('.g3, .g4, .g5, .notices .pages').forEach(g => {
+document.querySelectorAll('.g3, .g4, .g5, .notices .pages, .ecrans').forEach(g => {
   const items = [...g.children]; if (items.length < 2) return;
   const pts = document.createElement('div'); pts.className = 'points-g'; pts.setAttribute('aria-hidden', 'true');
   pts.innerHTML = items.map(() => '<i></i>').join(''); g.after(pts);
