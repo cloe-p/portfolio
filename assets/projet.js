@@ -24,19 +24,27 @@ const suiv = Object.assign(document.createElement('button'), { type: 'button', c
 const cpt = Object.assign(document.createElement('span'), { className: 'cpt' });
 const T = window.t || (x => x); prec.setAttribute('aria-label', T('Image précédente')); suiv.setAttribute('aria-label', T('Image suivante'));
 vue.append(prec, suiv, cpt);
-const vVid = Object.assign(document.createElement('video'), { className: 'vue-vid', controls: true, playsInline: true, loop: true });
-vVid.hidden = true; vImg.after(vVid);
+// une vidéo de la page est déplacée dans la visionneuse : elle garde ce qu'elle a déjà chargé, donc elle démarre tout de suite
+let pretee = null, place = null;
+const rend = () => {
+  if (!pretee) return;
+  pretee.controls = false; pretee.muted = true; pretee.classList.remove('vue-vid');
+  place.parent.insertBefore(pretee, place.suite); pretee.play().catch(() => {});
+  pretee = null;
+};
 let liste = [], pos = 0;
 const affiche = () => {
-  const [src, alt, video, poster] = liste[pos];
+  const [src, alt, video] = liste[pos];
   vTxt.textContent = alt;
+  rend();
   if (video) {
-    vImg.hidden = true; vImg.removeAttribute('src'); vVid.hidden = false;
-    vVid.poster = poster || ''; vVid.src = src; vVid.muted = false; vVid.setAttribute('aria-label', alt);
-    vVid.play().catch(() => { vVid.muted = true; vVid.play().catch(() => {}); });
+    vImg.hidden = true; vImg.removeAttribute('src');
+    pretee = video; place = { parent: video.parentNode, suite: video.nextSibling };
+    video.classList.add('vue-vid'); video.controls = true; vImg.after(video);
+    video.muted = false; video.play().catch(() => { video.muted = true; video.play().catch(() => {}); });
   } else {
-    vVid.pause(); vVid.hidden = true; vVid.removeAttribute('src'); vImg.hidden = false;
-    vImg.src = src; vImg.alt = alt;
+    vImg.hidden = false; vImg.src = src; vImg.alt = alt;
+    [-1, 1].forEach(d => { const n = liste[(pos + d + liste.length) % liste.length]; if (n && !n[2]) new Image().src = n[0]; });
   }
   const plusieurs = liste.length > 1;
   prec.hidden = suiv.hidden = cpt.hidden = !plusieurs;
@@ -63,19 +71,18 @@ vue.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') bouge(-1); if 
 let x0 = null;
 vue.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
 vue.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) bouge(dx < 0 ? 1 : -1); x0 = null; });
-vue.addEventListener('close', () => { vVid.pause(); vVid.removeAttribute('src'); vVid.load(); });
+vue.addEventListener('close', rend);
 // sur téléphone, toucher un montage vidéo l'ouvre en grand, avec le son, et on glisse vers les autres
 if (!matchMedia('(hover: hover)').matches) document.querySelectorAll('.mv-courts, .mv-longs').forEach(zone => {
   const figs = [...zone.querySelectorAll('figure')];
   figs.forEach((f, k) => f.addEventListener('click', ev => {
     if (ev.target.closest('button')) return;
-    liste = figs.map(x => { const v = x.querySelector('video'); return [v.currentSrc || v.src, (x.querySelector('figcaption') || {}).textContent || v.getAttribute('aria-label') || '', true, v.poster]; });
-    pos = k; figs.forEach(x => x.querySelector('video').pause());
+    liste = figs.map(x => { const v = x.querySelector('video'); return [v.currentSrc || v.src, (x.querySelector('figcaption') || {}).textContent || v.getAttribute('aria-label') || '', v]; });
+    pos = k;
     affiche(); vue.showModal();
   }));
   zone.classList.add('ouvrable');
 });
-vue.addEventListener('close', () => document.querySelectorAll('.mv-courts video, .mv-longs video').forEach(v => { const r = v.getBoundingClientRect(); if (r.bottom > 0 && r.top < innerHeight) v.play().catch(() => {}); }));
 vue.addEventListener('click', ev => { if (ev.target === vue || ev.target === vImg || ev.target.classList.contains('fermer')) vue.close(); });
 
 // réels : le son sur chacun, et celui qu'on survole passe devant
