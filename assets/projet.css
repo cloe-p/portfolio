@@ -293,3 +293,6 @@ body.tsr .ouv img.sticker-ouv { left: 31%; top: 13%; width: clamp(80px, 10vw, 15
 
 .caro.nu { margin: 0; border-radius: 14px; }
 .caro.nu .caro-piste img { aspect-ratio: 707 / 1000; }
+
+.caro.nu.paysage .caro-piste img { aspect-ratio: 1748 / 1240; }
+.carte-devient { max-width: 640px; margin: 10px 0 30px; }
