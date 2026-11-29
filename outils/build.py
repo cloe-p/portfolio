@@ -48,8 +48,8 @@ def pied(suivant=None):
     return s + """</main>
 
 <footer id="contact">
-  <div class="fondtexte" aria-hidden="true">Com · Contenu · Communauté · Com · Contenu · Communauté ·&nbsp;</div>
-  <svg class="tampon" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="cercle" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#cercle" textLength="360" lengthAdjust="spacing">DISPO · POSTE EN COM · TOULOUSE · PYRÉNÉES ·</textPath></text></svg>
+  <div class="fondtexte" aria-hidden="true">Communication · Contenu · Communauté · Communication · Contenu · Communauté ·&nbsp;</div>
+  <svg class="tampon" viewBox="0 0 150 150" aria-hidden="true"><defs><path id="cercle" d="M75,75 m-58,0 a58,58 0 1,1 116,0 a58,58 0 1,1 -116,0"/></defs><text><textPath href="#cercle" textLength="360" lengthAdjust="spacingAndGlyphs">DISPO · POSTE EN COMMUNICATION · TOULOUSE · PYRÉNÉES ·</textPath></text></svg>
   <h2>On en parle ?</h2>
   <div class="btns"><a class="b plein" href="mailto:cloe.perot@icloud.com">cloe.perot@icloud.com</a><a class="b ligne" href="#" title="Bientôt disponible">Télécharger mon CV</a><a class="b ligne" href="https://www.linkedin.com/in/cloeperot/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <small>Cloé Pérot · Toulouse</small>
@@ -145,7 +145,7 @@ tsr = head("Toulouse Social Run", "Identité visuelle, réseaux sociaux et parte
 tsr += ouverture(T + "couverture-groupe.webp", "Toulouse Social Run", "le running club qui court ensemble",
                  "Chargée de communication &amp; graphiste, bénévole, de 2024 à 2026.", "center 45%")
 tsr = tsr.replace('<a class="retour" href="index.html#projets">', '<img class="sticker-ouv" src="assets/img/tsr/sticker_tsr.webp" alt="" aria-hidden="true">\n    <a class="retour" href="index.html#projets">', 1)
-tsr += intro("Au départ, c'était un projet d'école… devenu une vraie association&nbsp;! Un club de course gratuit et ouvert à tous, où chaque run finit par un moment ensemble. Moi, j'y gère la com et l'identité visuelle.",
+tsr += intro("Au départ, c'était un projet d'école… devenu une vraie association&nbsp;! Un club de course gratuit et ouvert à tous, où chaque run finit par un moment ensemble. Moi, j'y gère la communication et l'identité visuelle.",
              ["Identité visuelle", "Direction artistique", "Social media", "Partenariats", "Événementiel", "Merch", "Community management"],
              [("~50", "coureurs par run, et 110+ sur les gros événements"), ("×4,4", "abonnés Instagram en un an, 2&nbsp;825 en mai 2026"),
               ("2&nbsp;016", "membres du club sur Strava"), ("3", "versions de l'identité en deux ans")])
@@ -268,11 +268,11 @@ cm += f"""  <div class="ouv mags">
     </div>
   </div>
 """
-cm += intro("Trois médias locaux : De Fil en Déco (magazine déco) et O'ptimôme (guide des sorties en famille) à Toulouse, et CFM Radio à Montauban. Ma première vraie expérience en com, sur trois comptes à la fois&nbsp;!",
+cm += intro("Trois médias locaux : De Fil en Déco (magazine déco) et O'ptimôme (guide des sorties en famille) à Toulouse, et CFM Radio à Montauban. Ma première vraie expérience en communication, sur trois comptes à la fois&nbsp;!",
             ["Community management", "Social media", "Création de contenus", "Planning éditorial", "Print", "Meta Business Suite"], [])
 cm += sommaire([("defilendeco", "De Fil en Déco"), ("optimome", "O'ptimôme"), ("cfm", "CFM Radio")])
 cm += bloc("defilendeco", "De Fil en Déco",
-           ["Le magazine déco de Toulouse. J'y gérais toute la com digitale : les réseaux, le site, la fiche Google et l'emailing, avec un modèle de feed précis, des contenus pros et inspirants, et des formats qui changent.", "Sur le terrain aussi : photos, vidéos et interviews d'artisans, et la com pendant les événements du magazine."],
+           ["Le magazine déco de Toulouse. J'y gérais toute la communication digitale : les réseaux, le site, la fiche Google et l'emailing, avec un modèle de feed précis, des contenus pros et inspirants, et des formats qui changent.", "Sur le terrain aussi : photos, vidéos et interviews d'artisans, et la communication pendant les événements du magazine."],
            f"""<div class="g df-haut">
         {fig(C + "df_feed.webp", "Feed Instagram De Fil en Déco", "Feed Instagram", "photos, conseils déco, citations, interviews")}
         <div class="reels itv"><figure><div class="vid"><video class="reel" src="assets/video/itv_julie.mp4" poster="assets/img/cm/poster_itv_julie.webp" autoplay muted loop playsinline preload="metadata" aria-label="Interview vidéo de Julie Delvaux pour De Fil en Déco"></video><button type="button" class="son-bt" aria-label="Activer ou couper le son"></button></div><figcaption><b>Interview</b>Julie Delvaux</figcaption></figure>
@@ -281,7 +281,7 @@ cm += bloc("defilendeco", "De Fil en Déco",
       </div>
       <div class="g g2 pubs" style="align-items:center">{z(C + "df_pub_double.webp", "Pub De Fil en Déco en double page", "transp")}{z(C + "df_pub_page.webp", "Pub De Fil en Déco en pleine page", "transp")}</div>
       {note("Pubs print : des pages dans le magazine pour renvoyer les lecteurs vers les réseaux et le site")}""",
-           ["<b>Réseaux sociaux</b> : calendrier éditorial, création et rédaction des posts sur Instagram, Facebook et LinkedIn", "<b>Vidéo</b> : tournage et montage des interviews sur Premiere Pro et CapCut", "<b>Photo</b> : prises de vue et retouche", "<b>Site internet</b> : mise en ligne des articles", "<b>Fiche Google</b> : posts et articles", "<b>Emailing</b> : campagnes sur Brevo", "<b>Événements</b> : la com en direct", "<b>Visuels</b> : posts, pubs print pour faire connaître les réseaux"])
+           ["<b>Réseaux sociaux</b> : calendrier éditorial, création et rédaction des posts sur Instagram, Facebook et LinkedIn", "<b>Vidéo</b> : tournage et montage des interviews sur Premiere Pro et CapCut", "<b>Photo</b> : prises de vue et retouche", "<b>Site internet</b> : mise en ligne des articles", "<b>Fiche Google</b> : posts et articles", "<b>Emailing</b> : campagnes sur Brevo", "<b>Événements</b> : la communication en direct", "<b>Visuels</b> : posts, pubs print pour faire connaître les réseaux"])
 cm += bloc("optimome", "O'ptimôme",
            ["Le guide des familles : des sorties, des spectacles, des idées d'activités… des contenus utiles et pensés pour toute la famille.", "J'ai lancé son compte Instagram, animé la communauté avec des jeux concours réguliers et tenu le site à jour avec les articles et l'agenda des sorties."],
            f"""<div class="op-fb">{fig(C + "op_facebook.webp", "Page Facebook O'ptimôme", "Page Facebook", "le canal principal du guide")}</div>
@@ -291,7 +291,7 @@ cm += bloc("optimome", "O'ptimôme",
         {fig(C + "op_pub_hiver.webp", "Pub O'ptimôme hiver", "Pub print", "hiver", "transp")}
       </div>
       <div class="pub-double">{fig(C + "op_pub_printemps.webp", "Pub O'ptimôme printemps en double page", "Pub print", "printemps, en double page : une pub par saison pour renvoyer vers le site et Facebook", "transp")}</div>""",
-           ["<b>Instagram</b> : création du compte", "<b>Réseaux sociaux</b> : création des posts sur Facebook et Instagram", "<b>Jeux concours</b> : sur Instagram, Facebook et le site", "<b>Site internet</b> : mise en ligne des articles et des événements", "<b>Bots</b> : gestion des réponses automatiques", "<b>Événements</b> : la com en direct", "<b>Visuels</b> : posts, pubs print par saison"])
+           ["<b>Instagram</b> : création du compte", "<b>Réseaux sociaux</b> : création des posts sur Facebook et Instagram", "<b>Jeux concours</b> : sur Instagram, Facebook et le site", "<b>Site internet</b> : mise en ligne des articles et des événements", "<b>Bots</b> : gestion des réponses automatiques", "<b>Événements</b> : la communication en direct", "<b>Visuels</b> : posts, pubs print par saison"])
 cm += bloc("cfm", "CFM Radio",
            ["La radio locale de Montauban. J'animais ses réseaux sociaux au quotidien : des jeux concours, des directs depuis les événements de la région, des annonces… et une série vidéo pour le Festival Albi Jazz."],
            f"""<h3 style="margin:0">Le Festival Albi Jazz, en 3 épisodes</h3>
@@ -670,7 +670,7 @@ labo += f"""  <div class="ouv" style="min-height:62svh">
 
     <article class="projet-labo duo" data-cat="strategie" id="bfc">
       <div class="cote"><div class="etiquettes"><span>École</span><span>Stratégie & gamification</span></div>
-      <div class="chap"><h2>Book, Food &amp; Créa</h2><div><p class="brief"><b>Le brief :</b> lancer à Toulouse une expérience de 3 heures pour les femmes de 18 à 35 ans : un livre, un moment gourmand et un atelier créatif, pour créer du lien. On a étudié le marché, construit la stratégie et le plan de com, puis imaginé une appli pour donner envie de revenir.</p><ul class="competences"><li>Étude de marché</li><li>Stratégie marketing</li><li>Plan de communication</li><li>Fidélisation</li><li>Gamification</li></ul></div></div></div>
+      <div class="chap"><h2>Book, Food &amp; Créa</h2><div><p class="brief"><b>Le brief :</b> lancer à Toulouse une expérience de 3 heures pour les femmes de 18 à 35 ans : un livre, un moment gourmand et un atelier créatif, pour créer du lien. On a étudié le marché, construit la stratégie et le plan de communication, puis imaginé une appli pour donner envie de revenir.</p><ul class="competences"><li>Étude de marché</li><li>Stratégie marketing</li><li>Plan de communication</li><li>Fidélisation</li><li>Gamification</li></ul></div></div></div>
       <div class="medias">
       <div class="duo-photos">{z("assets/img/labo/bfc/photo-aquarelle.webp", "Atelier aquarelle, des fleurs peintes à la main")}{z("assets/img/labo/bfc/photo-atelier.webp", "Pinceaux et pots de peinture dans un atelier")}</div><div class="gam"><div><h3>Le Jardin Créatif, l'appli du projet</h3><p>Chaque participante fait pousser un jardin grâce à des petits défis du quotidien : lire 5 pages, prendre son petit-déj en photo, dessiner en 60 secondes. Une plante par pilier, Book, Food et Créa, et la récolte ne se débloque qu'en revenant à un atelier.</p></div></div><div class="ecrans">{z("assets/img/labo/bfc/app-jardin.webp", "Le jardin et les défis du jour")}{z("assets/img/labo/bfc/app-boutique.webp", "La boutique XP")}{z("assets/img/labo/bfc/app-evenements.webp", "La réservation des ateliers")}{z("assets/img/labo/bfc/app-scan.webp", "L'espace organisatrice pour valider les récoltes")}</div></div>
     </article>
@@ -1017,8 +1017,8 @@ ap += """  <div class="ouv" style="min-height:62svh">
   <section class="bio">
     <div>
       <p class="accroche-bio">Besoin d'un peu de soleil dans ta journée&nbsp;?</p>
-      <p>Moi, c'est Cloé : chargée de com à Toulouse, amoureuse de la vie, avec un penchant pour l'aventure, le digital, la création… et les rires contagieux.</p>
-      <p>Je cherche mon prochain poste en com, à Toulouse ou dans les Pyrénées : chargée de communication, responsable communication, chef de projet digital ou social media manager. (Le titre exact, on en discute. Ce qui est sûr : j'ai envie d'aller plus loin que le community management.)</p>
+      <p>Moi, c'est Cloé : chargée de communication à Toulouse, amoureuse de la vie, avec un penchant pour l'aventure, le digital, la création… et les rires contagieux.</p>
+      <p>Je cherche mon prochain poste en communication, à Toulouse ou dans les Pyrénées : chargée de communication, responsable communication, chef de projet digital ou social media manager. (Le titre exact, on en discute. Ce qui est sûr : j'ai envie d'aller plus loin que le community management.)</p>
       <p>Et quand je ne suis pas derrière mon écran, je suis sûrement en rando avec Atlas, mon berger australien.</p>
       <div class="btns"><a class="b plein" href="mailto:cloe.perot@icloud.com">Me contacter</a><a class="b ligne" href="#" title="Bientôt disponible">Mon CV</a></div>
     </div>
@@ -1027,8 +1027,8 @@ ap += """  <div class="ouv" style="min-height:62svh">
 
   <section>
     <h2>Pourquoi moi&nbsp;?</h2>
-    <p class="sous-titre">Parce que je fais une com qui donne envie de sortir. En trois mots&nbsp;:</p>
-    <div class="pq-paquet" id="pq-paquet"><div class="pq-carte n" style="--r0:4deg;--r:-6deg;--x:-104%;--y:20px;--d:.1s"><b>Couteau suisse</b><p>Réseaux, print, vidéo, newsletter, influence… Je passe de l'un à l'autre sans perdre le fil.</p></div><div class="pq-carte c" style="--r0:-3deg;--r:5deg;--x:104%;--y:24px;--d:.1s"><b>Aventurière</b><p>Un nouveau projet, une nouvelle marque, un nouveau défi&nbsp;? J'y vais, même si je ne l'ai jamais fait.</p></div><div class="pq-carte v" style="--r0:0deg;--r:-1deg;--x:0%;--y:0px;--d:0s"><b>Curieuse</b><p>Un nouvel outil, un nouveau format, un nouveau secteur&nbsp;? Je fonce. J'apprends vite, et j'adore ça.</p></div></div><script>new IntersectionObserver(function(es,o){if(es[0].isIntersecting){es[0].target.classList.add("vu");o.disconnect()}},{threshold:.4}).observe(document.getElementById("pq-paquet"));</script>
+    <p class="sous-titre">Parce que je fais une communication qui donne envie de sortir. En trois mots&nbsp;:</p>
+    <div class="pq-paquet" id="pq-paquet"><div class="pq-carte n" style="--r0:4deg;--r:-6deg;--x:-104%;--y:20px;--d:.1s"><b>Couteau suisse</b><p>Réseaux, print, vidéo, newsletter, influence… Je passe de l'un à l'autre sans perdre le fil.</p></div><div class="pq-carte c" style="--r0:-3deg;--r:5deg;--x:104%;--y:24px;--d:.1s"><b>Aventurière</b><p>Un tournage, un salon, une idée un peu folle&nbsp;? Je sors de ma zone de confort et j'y vais à fond.</p></div><div class="pq-carte v" style="--r0:0deg;--r:-1deg;--x:0%;--y:0px;--d:0s"><b>Curieuse</b><p>Les tendances, les nouveaux formats, les outils d'IA&nbsp;: je fais ma veille et je teste tout. J'apprends vite, et j'adore ça.</p></div></div><script>new IntersectionObserver(function(es,o){if(es[0].isIntersecting){es[0].target.classList.add("vu");o.disconnect()}},{threshold:.4}).observe(document.getElementById("pq-paquet"));</script>
   </section>
 
   <section>
@@ -1044,7 +1044,7 @@ ap += """  <div class="ouv" style="min-height:62svh">
       <div class="etape g"><span class="point"></span><div class="carte forma"><time>2019–2023</time><h3>Licence d'Études Anglophones (LLCER)</h3><p>Université Toulouse Jean Jaurès</p></div></div>
       <div class="etape g"><span class="point"></span><div class="carte forma"><time>2019</time><h3>Baccalauréat Économique &amp; Social</h3><p>spécialité Économie approfondie · Lycée Clémence Royer, Fonsorbes</p></div></div>
     </div>
-    <p class="avant-com">Et avant la com&nbsp;: <b>caissière, secrétaire médicale, préparatrice de commandes.</b> Le mouton à 5 pattes, ce n'est pas une blague.</p>
+    <p class="avant-com">Et avant la communication&nbsp;: <b>caissière, secrétaire médicale, préparatrice de commandes.</b> Le mouton à 5 pattes, ce n'est pas une blague.</p>
     <script>(function(){var f=document.getElementById("frise"),a=f.querySelector(".axe i"),e=f.querySelectorAll(".etape");function m(){var r=f.getBoundingClientRect(),h=innerHeight;a.style.transform="scaleY("+Math.max(0,Math.min(1,(h*.6-r.top)/r.height))+")";for(var i=0;i<e.length;i++)e[i].classList.toggle("vu",e[i].getBoundingClientRect().top<h*.62)}addEventListener("scroll",m,{passive:true});addEventListener("resize",m);m()})();</script>
   </section>
 
@@ -1056,7 +1056,7 @@ ap += """  <div class="ouv" style="min-height:62svh">
       <div><h3>Influence &amp; affiliation</h3><p>Partenariats, contrats, suivi</p></div>
       <div><h3>Photo &amp; vidéo</h3><p>Shooting, retouche, montage</p></div>
       <div><h3>Rédaction web &amp; SEO</h3><p>Articles, pages web, emailing</p></div>
-      <div><h3>Com interne &amp; événementiel</h3><p>Supports, team building, salons</p></div>
+      <div><h3>Communication interne &amp; événementiel</h3><p>Supports, team building, salons</p></div>
     </div>
   </section>
 
@@ -1067,7 +1067,7 @@ ap += """  <div class="ouv" style="min-height:62svh">
 
   <section class="hors-cv">
     <h2 class="phrase"><span class="fixe">En dehors du CV,<br>je suis…</span><span class="fen" id="fen"><span>une lectrice</span><span>anglophone</span><span>runneuse (2 km)</span><span>la copilote d'Atlas</span><span>multi-ref</span><span>photographe</span></span></h2>
-    <div class="explic"><div id="explic"><p>50 livres lus en 2026. Et la pile à côté du lit ne baisse pas.</p><p>Une licence d'anglais avant la com. Les mots, déjà.</p><p>Mon record perso. Oui, je fais la com d'un running club.</p><p>Mon berger australien, compagnon de rando et star de mes photos.</p><p>Un concentré du sud : multi-tâche, multi-lingue et surtout multi-ref.</p><p>Je photographie tout ce qui a une couleur.</p></div><div class="points" id="points"><button type="button" aria-label="1"><i></i></button><button type="button" aria-label="2"><i></i></button><button type="button" aria-label="3"><i></i></button><button type="button" aria-label="4"><i></i></button><button type="button" aria-label="5"><i></i></button><button type="button" aria-label="6"><i></i></button></div></div>
+    <div class="explic"><div id="explic"><p>50 livres lus en 2026. Et la pile à côté du lit ne baisse pas.</p><p>Une licence d'anglais avant la com. Les mots, déjà.</p><p>Mon record perso. Oui, je fais la communication d'un running club.</p><p>Mon berger australien, compagnon de rando et star de mes photos.</p><p>Un concentré du sud : multi-tâche, multi-lingue et surtout multi-ref.</p><p>Je photographie tout ce qui a une couleur.</p></div><div class="points" id="points"><button type="button" aria-label="1"><i></i></button><button type="button" aria-label="2"><i></i></button><button type="button" aria-label="3"><i></i></button><button type="button" aria-label="4"><i></i></button><button type="button" aria-label="5"><i></i></button><button type="button" aria-label="6"><i></i></button></div></div>
     <script>(function(){var f=document.getElementById("fen"),e=document.getElementById("explic"),b=document.getElementById("points"),m=f.children,x=e.children,p=b.children,c=-1,t,D=2600;
 function go(i){if(c===i)return;if(c>=0){var o=m[c];o.classList.remove("on");o.classList.add("sort");x[c].classList.remove("on");setTimeout(function(){o.style.transition="none";o.classList.remove("sort");void o.offsetWidth;o.style.transition=""},750)}
 c=i;m[i].classList.add("on");x[i].classList.add("on");for(var k=0;k<p.length;k++){p[k].classList.toggle("on",k===i);p[k].classList.toggle("fait",k<i);var n=p[k].firstChild;n.style.animation="none";void n.offsetWidth;n.style.animation=""}
