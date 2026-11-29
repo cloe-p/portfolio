@@ -201,6 +201,7 @@ body.tsr .ouv img.sticker-ouv { left: 31%; top: 13%; width: clamp(80px, 10vw, 15
 .preuve { display: flex; flex-direction: column; padding: 26px 26px 24px 0; text-decoration: none; color: var(--texte); }
 .preuve + .preuve { border-left: 1px solid var(--ligne); padding-left: 26px; }
 .preuve .n { font-size: clamp(52px, 5.6vw, 84px); font-weight: 700; letter-spacing: -0.06em; line-height: .85; color: var(--lilas); font-variant-numeric: tabular-nums; margin-bottom: 18px; white-space: nowrap; }
+.preuve .n.mot { font-size: clamp(36px, 3.8vw, 58px); letter-spacing: -0.05em; line-height: .95; white-space: normal; margin-bottom: 18px; }
 .preuve .n small { font-size: .42em; letter-spacing: -0.04em; margin-left: 6px; }
 .preuve h3 { font-size: 18.5px; letter-spacing: -0.02em; margin: 0 0 10px; }
 .preuve p { color: var(--doux); margin: 0 0 18px; flex: 1; font-size: 15px; line-height: 1.55; }
