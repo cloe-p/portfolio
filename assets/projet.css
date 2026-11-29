@@ -134,7 +134,7 @@ dialog.vue button { position: fixed; top: 18px; right: 22px; width: 46px; height
 .cartes strong { display: block; font-size: clamp(40px, 4.4vw, 60px); font-weight: 800; letter-spacing: -0.05em; line-height: 1; margin: 10px 0 8px; }
 .cartes p { margin: 0; color: var(--doux); font-size: 14px; }
 .cartes em { position: absolute; top: 20px; right: 20px; font-style: normal; background: var(--lilas); color: var(--nuit); font-weight: 700; border-radius: 999px; padding: 5px 13px; font-size: 15px; }
-@media (max-width: 640px) { .cartes { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .cartes { grid-template-columns: 1fr 1fr; gap: 10px; } .cartes > div { padding: 16px 14px 14px; border-radius: 18px; } .cartes small { font-size: 12.5px; } .cartes strong { font-size: 32px; margin: 8px 0 6px; } .cartes p { font-size: 12.5px; line-height: 1.4; } .cartes em { top: 12px; right: 12px; padding: 3px 9px; font-size: 12.5px; } }
 .colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .colonnes h3 { font-size: 15px; letter-spacing: 0; color: var(--lilas); margin-bottom: 10px; }
 .colonnes ul { list-style: none; margin: 0; padding: 0; color: #d3d1cc; font-size: 15px; }
