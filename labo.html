@@ -241,7 +241,9 @@ video.reel.paysage { aspect-ratio: 16 / 9; }
 .onglets button[aria-pressed="true"] { background: var(--lilas); color: var(--nuit); }
 .barre-labo .filtres button { padding: 7px 14px; font-size: 14px; }
 @media (max-width: 640px) {
-  .barre-labo { gap: 10px; padding: 10px 0 12px; margin-bottom: 30px; }
+  .barre-labo { gap: 10px; padding: 12px 0 16px; margin-bottom: 52px; }
+  .ouv { padding-bottom: 28px; }
+  .ouv + section { padding-top: 16px; }
   .onglets { display: flex; width: 100%; padding: 3px; }
   .onglets button { flex: 1; font-size: 14px; padding: 8px 6px; }
   .barre-labo .filtres { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: calc(100% + 2 * var(--m)); margin: 0 calc(-1 * var(--m)); padding: 0 var(--m); scroll-padding-inline: var(--m); -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--m), #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, transparent, #000 var(--m), #000 calc(100% - 40px), transparent); }
