@@ -99,6 +99,7 @@ main > section[id] { scroll-margin-top: 80px; }
 .billet .infos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 22px; }
 .billet .infos span { display: block; font-size: 12px; font-weight: 700; letter-spacing: .12em; color: #6b6a64; }
 .billet .infos b { font-size: 18px; letter-spacing: -0.02em; }
+.billet .infos .large { grid-column: 1 / -1; order: 3; }
 .billet .talon { border-left: 2px dashed rgba(13,14,17,.25); padding: 26px 22px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; gap: 16px; text-decoration: none; color: var(--nuit); background: var(--lilas); border-radius: 0 26px 26px 0; transition: transform .45s cubic-bezier(.34,1.56,.64,1); transform-origin: left bottom; position: relative; }
 .billet .talon::before, .billet .talon::after { content: ""; position: absolute; left: -15px; width: 28px; height: 28px; border-radius: 50%; background: var(--nuit); }
 .billet .talon::before { top: -14px; } .billet .talon::after { bottom: -14px; }
@@ -184,9 +185,8 @@ main > section[id] { scroll-margin-top: 80px; }
           <div class="entete"><span>CARTE D'EMBARQUEMENT</span><span>VOL CP-2001</span></div>
           <div class="trajet"><span>TLS</span><span class="avion" aria-hidden="true"></span><span>À propos</span></div>
           <div class="infos">
-            <div><span>PASSAGÈRE</span><b>Cloé Pérot</b></div>
-            <div><span>COPILOTE</span><b>Atlas</b></div>
-            <div><span>BAGAGES</span><b>Aventure, digital, création</b></div>
+            <div><span>PASSAGÈRE</span><b>Cloé</b></div>
+            <div class="large"><span>BAGAGES</span><b>Aventure, digital, création</b></div>
             <div><span>EN OPTION</span><b>Rires contagieux</b></div>
           </div>
         </div>
