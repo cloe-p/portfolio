@@ -116,6 +116,10 @@ dialog.fen-cv::backdrop { background: rgba(5,5,7,0.82); backdrop-filter: blur(6p
 .fen-cv-x { position: absolute; top: 16px; right: 16px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(255,255,255,0.1); color: var(--texte); font: 700 22px/1 "Bricolage", sans-serif; cursor: pointer; }
 .fen-cv-x:hover { background: var(--lilas); color: var(--nuit); }
 .fen-cv-tag { display: inline-block; font-size: 13px; font-weight: 600; color: var(--nuit); background: var(--lilas); border-radius: 99px; padding: 4px 12px; }
+.fen-cv-choix { display: inline-flex; gap: 4px; padding: 4px; border-radius: 99px; background: rgba(255,255,255,0.07); }
+.fen-cv-choix button { border: 0; background: none; color: var(--doux); font: 600 13px "Bricolage", sans-serif; padding: 6px 14px; border-radius: 99px; cursor: pointer; }
+.fen-cv-choix button[aria-selected="true"] { background: var(--lilas); color: var(--nuit); }
+.fen-cv-choix button:not([aria-selected="true"]):hover { color: var(--texte); }
 .fen-cv-tete h2 { font-size: clamp(30px, 4vw, 42px); letter-spacing: -0.04em; margin: 12px 0 8px; }
 .fen-cv-tete p { color: var(--doux); margin: 0; max-width: 54ch; line-height: 1.5; padding-right: 30px; }
 .fen-cv-page { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,0.45); }

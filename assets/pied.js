@@ -27,21 +27,35 @@ document.addEventListener('dragstart', e => { if (e.target.closest('img, video, 
   }
 }
 
-// « Mon CV » : une fenêtre avec l'aperçu du CV ATS, et les boutons pour l'ouvrir ou le télécharger
+// « Mon CV » : une fenêtre avec deux versions, la créative et l'ATS, à voir, ouvrir ou télécharger
 {
   const liens = document.querySelectorAll('a[data-cv]');
   if (liens.length) {
-    const T = window.t || (x => x), pdf = liens[0].getAttribute('href');
+    const T = window.t || (x => x);
+    const V = {
+      crea: { pdf: 'assets/cv/CV_creatif_Cloe_Perot.pdf', img: 'assets/cv/cv-creatif-apercu.webp', nom: 'CV_creatif_Cloe_Perot.pdf', txt: T('Mon CV créatif, en PDF.') },
+      ats: { pdf: 'assets/cv/CV_Cloe_Perot.pdf', img: 'assets/cv/cv-apercu.webp', nom: 'CV_ATS_Cloe_Perot.pdf', txt: T('Mon CV au format ATS, en PDF.') }
+    };
     const d = document.createElement('dialog');
     d.className = 'fen-cv'; d.setAttribute('aria-labelledby', 'fen-cv-titre');
     d.innerHTML = `<div class="fen-cv-boite">
       <button type="button" class="fen-cv-x" aria-label="${T('Fermer')}">×</button>
-      <div class="fen-cv-tete"><span class="fen-cv-tag">${T('Version ATS')}</span><h2 id="fen-cv-titre">${T('Mon CV')}</h2>
-      <p>${T("Mon CV au format ATS, en PDF.")}</p></div>
-      <div class="fen-cv-page"><img src="assets/cv/cv-apercu.webp" alt="${T('Aperçu du CV de Cloé Pérot')}" loading="lazy"></div>
-      <div class="fen-cv-btns"><a class="b plein" href="${pdf}" download="CV_Cloe_Perot.pdf">${T('Télécharger le PDF')}</a><a class="b ligne" href="${pdf}" target="_blank" rel="noopener">${T('Ouvrir dans un onglet')}</a></div>
+      <div class="fen-cv-tete"><div class="fen-cv-choix" role="tablist"><button type="button" role="tab" data-v="crea">${T('Version créative')}</button><button type="button" role="tab" data-v="ats">${T('Version ATS')}</button></div><h2 id="fen-cv-titre">${T('Mon CV')}</h2>
+      <p class="fen-cv-txt"></p></div>
+      <div class="fen-cv-page"><img alt="${T('Aperçu du CV de Cloé Pérot')}" loading="lazy"></div>
+      <div class="fen-cv-btns"><a class="b plein fen-cv-dl">${T('Télécharger le PDF')}</a><a class="b ligne fen-cv-ou" target="_blank" rel="noopener">${T('Ouvrir dans un onglet')}</a></div>
     </div>`;
     document.body.appendChild(d);
+    const montre = k => {
+      const v = V[k];
+      d.querySelectorAll('.fen-cv-choix button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === k));
+      d.querySelector('.fen-cv-txt').textContent = v.txt;
+      d.querySelector('.fen-cv-page img').src = v.img;
+      const dl = d.querySelector('.fen-cv-dl'); dl.href = v.pdf; dl.setAttribute('download', v.nom);
+      d.querySelector('.fen-cv-ou').href = v.pdf;
+    };
+    d.querySelectorAll('.fen-cv-choix button').forEach(b => b.addEventListener('click', () => montre(b.dataset.v)));
+    montre('crea');
     liens.forEach(a => a.addEventListener('click', e => { e.preventDefault(); d.showModal(); }));
     d.querySelector('.fen-cv-x').addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
