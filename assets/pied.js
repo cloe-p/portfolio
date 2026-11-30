@@ -31,10 +31,12 @@ document.addEventListener('dragstart', e => { if (e.target.closest('img, video, 
 {
   const liens = document.querySelectorAll('a[data-cv]');
   if (liens.length) {
-    const T = window.t || (x => x);
+    const T = window.t || (x => x), en = window.langue === 'en';
     const V = {
-      crea: { pdf: 'assets/cv/CV_creatif_Cloe_Perot.pdf', img: 'assets/cv/cv-creatif-apercu.webp', nom: 'CV_creatif_Cloe_Perot.pdf', txt: T('Mon CV créatif, en PDF.') },
-      ats: { pdf: 'assets/cv/CV_Cloe_Perot.pdf', img: 'assets/cv/cv-apercu.webp', nom: 'CV_ATS_Cloe_Perot.pdf', txt: T('Mon CV au format ATS, en PDF.') }
+      crea: en ? { pdf: 'assets/cv/CV_creatif_Cloe_Perot_EN.pdf', img: 'assets/cv/cv-creatif-apercu-en.webp', nom: 'Creative_Resume_Cloe_Perot.pdf', txt: T('Mon CV créatif, en PDF.') }
+               : { pdf: 'assets/cv/CV_creatif_Cloe_Perot.pdf', img: 'assets/cv/cv-creatif-apercu.webp', nom: 'CV_creatif_Cloe_Perot.pdf', txt: T('Mon CV créatif, en PDF.') },
+      ats: en ? { pdf: 'assets/cv/CV_Cloe_Perot_EN.pdf', img: 'assets/cv/cv-apercu-en.webp', nom: 'Resume_ATS_Cloe_Perot.pdf', txt: T('Mon CV au format ATS, en PDF.') }
+              : { pdf: 'assets/cv/CV_Cloe_Perot.pdf', img: 'assets/cv/cv-apercu.webp', nom: 'CV_ATS_Cloe_Perot.pdf', txt: T('Mon CV au format ATS, en PDF.') }
     };
     const d = document.createElement('dialog');
     d.className = 'fen-cv'; d.setAttribute('aria-labelledby', 'fen-cv-titre');
