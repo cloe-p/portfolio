@@ -57,7 +57,7 @@ document.querySelectorAll('a.zoom').forEach(a => {
   a.addEventListener('click', ev => {
     ev.preventDefault();
     const i = a.querySelector('img');
-    const gal = !suite.length && a.closest('.photos');
+    const gal = !suite.length && a.closest('.photos, .panorama');
     if (gal) {
       const tous = [...gal.querySelectorAll('a.zoom')];
       liste = tous.map(x => [x.href, (x.querySelector('img') || {}).alt || '']); pos = tous.indexOf(a);
