@@ -600,6 +600,7 @@ video.reel.paysage { aspect-ratio: 16 / 9; }
 .zone-perso .li-posts li:first-child .lire { color: #b7cc9c !important; }
 .li-posts .top-post { display: inline-block; align-self: flex-start; background: #b7cc9c; color: #14151a; font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 99px; margin-bottom: 10px; }
 .zone-perso .lire { color: #5e7a3c !important; }
+.logo-pr { margin: 0 0 14px; } .logo-pr img { display: block; width: min(290px, 100%); height: auto; }
 .zone-perso .b.plein { background: #14151a; color: #f2efe7; }
 .zone-perso .mv-courts figcaption, .zone-perso .mv-longs figcaption { color: #55555a; }
 @media (max-width: 760px) { .barre-labo { position: static; } .onglets { width: 100%; } .onglets button { flex: 1; } }
@@ -786,17 +787,6 @@ labo += f"""  <div class="ouv" style="min-height:62svh">
 
     <div class="zone-perso">
     <header class="chapitre" data-o="perso"><span>4 projets</span><h2>Projets perso</h2><p>Ce que je fais pour moi, par curiosité : écrire, monter, photographier, concevoir.</p></header>
-    <article class="projet-labo duo" data-cat="perso web" id="passrun">
-      <div class="cote"><div class="etiquettes"><span>Perso</span><span>Design d'app</span><span>En cours</span></div>
-      <div class="chap"><h2>PassRun</h2><p class="brief">PassRun, c'est l'appli qui m'accompagne dans mes sorties running… et jusque dans mon assiette. J'en ai repensé tout le design, de l'écran d'accueil aux recettes, en travaillant main dans la main avec l'IA. Elle est encore en chantier : je l'améliore au fil de mes idées et de mes kilomètres.</p>
-      <ul class="competences"><li>UI design</li><li>Expérience utilisateur</li><li>IA générative</li><li>Design system</li></ul></div></div>
-      <div class="medias">
-        <div class="avant" style="max-width:560px">{z("assets/img/labo/passrun/avant.webp", "PassRun avant la refonte : l'écran d'accueil")}<span class="fl" aria-hidden="true">→</span>{z("assets/img/labo/passrun/accueil.webp", "PassRun après la refonte : l'écran d'accueil")}</div>
-        <p class="avant-com" style="text-align:left;margin:10px 0 0;max-width:560px">L'accueil, avant et après la refonte</p>
-        <div class="ecrans" style="grid-template-columns:repeat(3,1fr)">{z("assets/img/labo/passrun/calendrier.webp", "PassRun : le calendrier de la semaine")}{z("assets/img/labo/passrun/saison.webp", "PassRun : le fil de la saison et les programmes")}{z("assets/img/labo/passrun/progres.webp", "PassRun : les objectifs et les progrès")}{z("assets/img/labo/passrun/nutrition.webp", "PassRun : la nutrition du jour")}{z("assets/img/labo/passrun/recettes.webp", "PassRun : le carnet de recettes")}{z("assets/img/labo/passrun/seance.webp", "PassRun : créer une séance")}</div>
-      </div>
-    </article>
-
     <article class="projet-labo duo" data-cat="perso strategie" id="linkedin">
       <div class="cote"><div class="etiquettes"><span>Perso</span><span>LinkedIn</span></div>
       <div class="chap"><h2>Alternante, mais pas que&nbsp;!</h2><p class="brief">Pendant mon alternance, j'ai testé LinkedIn pour moi. Une collègue rédactrice web m'a appris les codes, puis j'ai écrit et designé mes posts pour parler aux étudiants et aux jeunes actifs, avec humour et sincérité.</p>
@@ -942,6 +932,17 @@ Psst, abonne-toi pour spill the tea !</p>
         </div>
         <div class="caro" aria-roledescription="carrousel" aria-label="La petite Cloé vs la big"><div class="caro-piste" tabindex="0"><img src="assets/img/labo/linkedin/jouets-1.webp" alt="La petite Cloé vs la big, page 1 sur 2" loading="lazy"><img src="assets/img/labo/linkedin/jouets-2.webp" alt="La petite Cloé vs la big, page 2 sur 2" loading="lazy"></div><button type="button" class="caro-bt g" aria-label="Page précédente">‹</button><button type="button" class="caro-bt d" aria-label="Page suivante">›</button><span class="caro-n">1 / 2</span></div>
       </dialog>
+      </div>
+    </article>
+
+    <article class="projet-labo duo" data-cat="perso web" id="passrun">
+      <div class="cote"><div class="etiquettes"><span>Perso</span><span>Design d'app</span><span>En cours</span></div>
+      <div class="chap"><h2 class="logo-pr"><img src="assets/img/labo/passrun/logo.webp" alt="PassRun" width="900" height="105"></h2><p class="brief">PassRun, c'est l'appli qui m'accompagne dans mes sorties running… et jusque dans mon assiette. J'en ai repensé tout le design, de l'écran d'accueil aux recettes, en travaillant main dans la main avec l'IA. Elle est encore en chantier : je l'améliore au fil de mes idées et de mes kilomètres.</p>
+      <ul class="competences"><li>UI design</li><li>Expérience utilisateur</li><li>IA générative</li><li>Design system</li></ul></div></div>
+      <div class="medias">
+        <div class="avant" style="max-width:560px">{z("assets/img/labo/passrun/avant.webp", "PassRun avant la refonte : l'écran d'accueil")}<span class="fl" aria-hidden="true">→</span>{z("assets/img/labo/passrun/accueil.webp", "PassRun après la refonte : l'écran d'accueil")}</div>
+        <p class="avant-com" style="text-align:left;margin:10px 0 0;max-width:560px">L'accueil, avant et après la refonte</p>
+        <div class="ecrans" style="grid-template-columns:repeat(3,1fr)">{z("assets/img/labo/passrun/calendrier.webp", "PassRun : le calendrier de la semaine")}{z("assets/img/labo/passrun/saison.webp", "PassRun : le fil de la saison et les programmes")}{z("assets/img/labo/passrun/progres.webp", "PassRun : les objectifs et les progrès")}{z("assets/img/labo/passrun/nutrition.webp", "PassRun : la nutrition du jour")}{z("assets/img/labo/passrun/recettes.webp", "PassRun : le carnet de recettes")}{z("assets/img/labo/passrun/seance.webp", "PassRun : créer une séance")}</div>
       </div>
     </article>
 
