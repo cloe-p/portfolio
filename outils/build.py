@@ -937,8 +937,8 @@ Psst, abonne-toi pour spill the tea !</p>
 
     <article class="projet-labo duo" data-cat="perso web" id="passrun">
       <div class="cote"><div class="etiquettes"><span>Perso</span><span>Design d'app</span><span>En cours</span></div>
-      <div class="chap"><h2 class="logo-pr"><img src="assets/img/labo/passrun/logo.webp" alt="PassRun" width="900" height="105"></h2><p class="brief">PassRun, c'est l'appli qui m'accompagne dans mes sorties running… et jusque dans mon assiette. J'en ai repensé tout le design, de l'écran d'accueil aux recettes, en travaillant main dans la main avec l'IA. Elle est encore en chantier : je l'améliore au fil de mes idées et de mes kilomètres.</p>
-      <ul class="competences"><li>UI design</li><li>Expérience utilisateur</li><li>IA générative</li><li>Design system</li></ul></div></div>
+      <div class="chap"><h2 class="logo-pr"><img src="assets/img/labo/passrun/logo.webp" alt="PassRun" width="900" height="105"></h2><p class="brief">PassRun est une appli qui accompagne les coureurs, de la préparation au jour de course : l'IA prépare les séances et les plans, la montre Garmin les reçoit, et les sorties reviennent à l'IA pour ajuster la suite. Nutrition, recettes, soins et agenda complètent le suivi au quotidien.</p><p class="brief" style="margin-top:12px">Projet mené en binôme. Rôle : product manager &amp; designer, avec le design, les parcours utilisateur et la définition des fonctionnalités.</p>
+      <ul class="competences"><li>Product management</li><li>UI design</li><li>Parcours utilisateur</li><li>IA générative</li></ul></div></div>
       <div class="medias">
         <div class="avant" style="max-width:560px">{z("assets/img/labo/passrun/avant.webp", "PassRun avant la refonte : l'écran d'accueil")}<span class="fl" aria-hidden="true">→</span>{z("assets/img/labo/passrun/accueil.webp", "PassRun après la refonte : l'écran d'accueil")}</div>
         <p class="avant-com" style="text-align:left;margin:10px 0 0;max-width:560px">L'accueil, avant et après la refonte</p>
