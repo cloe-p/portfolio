@@ -600,6 +600,8 @@ video.reel.paysage { aspect-ratio: 16 / 9; }
 .zone-perso .li-posts li:first-child .lire { color: #b7cc9c !important; }
 .li-posts .top-post { display: inline-block; align-self: flex-start; background: #b7cc9c; color: #14151a; font-size: 12.5px; font-weight: 700; padding: 4px 11px; border-radius: 99px; margin-bottom: 10px; }
 .zone-perso .lire { color: #5e7a3c !important; }
+.caro-pr { width: min(270px, 70%); margin: 0 0 10px; background: #eef0f3; border-radius: 22px !important; box-shadow: 0 18px 40px rgba(20,21,26,0.18); }
+.caro.nu.caro-pr .caro-piste img { aspect-ratio: 600 / 1225; object-fit: cover; }
 .logo-pr { margin: 0 0 14px; } .logo-pr img { display: block; width: min(290px, 100%); height: auto; }
 .zone-perso .b.plein { background: #14151a; color: #f2efe7; }
 .zone-perso .mv-courts figcaption, .zone-perso .mv-longs figcaption { color: #55555a; }
@@ -940,9 +942,10 @@ Psst, abonne-toi pour spill the tea !</p>
       <div class="chap"><h2 class="logo-pr"><img src="assets/img/labo/passrun/logo.webp" alt="PassRun" width="900" height="105"></h2><p class="brief">PassRun est une appli qui accompagne les coureurs, de la préparation au jour de course : l'IA prépare les séances et les plans, la montre Garmin les reçoit, et les sorties reviennent à l'IA pour ajuster la suite. Nutrition, recettes, soins et agenda complètent le suivi au quotidien.</p><p class="brief" style="margin-top:12px">Projet mené en binôme. Rôle : product manager &amp; designer, avec le design, les parcours utilisateur et la définition des fonctionnalités.</p>
       <ul class="competences"><li>Product management</li><li>UI design</li><li>Parcours utilisateur</li><li>IA générative</li></ul></div></div>
       <div class="medias">
-        <div class="avant" style="max-width:560px">{z("assets/img/labo/passrun/avant.webp", "PassRun avant la refonte : l'écran d'accueil")}<span class="fl" aria-hidden="true">→</span>{z("assets/img/labo/passrun/accueil.webp", "PassRun après la refonte : l'écran d'accueil")}</div>
-        <p class="avant-com" style="text-align:left;margin:10px 0 0;max-width:560px">L'accueil, avant et après la refonte</p>
-        <div class="ecrans" style="grid-template-columns:repeat(3,1fr)">{z("assets/img/labo/passrun/calendrier.webp", "PassRun : le calendrier de la semaine")}{z("assets/img/labo/passrun/saison.webp", "PassRun : le fil de la saison et les programmes")}{z("assets/img/labo/passrun/progres.webp", "PassRun : les objectifs et les progrès")}{z("assets/img/labo/passrun/nutrition.webp", "PassRun : la nutrition du jour")}{z("assets/img/labo/passrun/recettes.webp", "PassRun : le carnet de recettes")}{z("assets/img/labo/passrun/seance.webp", "PassRun : créer une séance")}</div>
+        <h3 class="mv-titre">L'accueil, avant et après la refonte</h3>
+        <div class="avant" style="max-width:560px;margin-bottom:34px">{z("assets/img/labo/passrun/avant.webp", "PassRun avant la refonte : l'écran d'accueil")}<span class="fl" aria-hidden="true">→</span>{z("assets/img/labo/passrun/accueil.webp", "PassRun après la refonte : l'écran d'accueil")}</div>
+        <h3 class="mv-titre">Les autres écrans de l'appli</h3>
+        <div class="caro nu caro-pr" aria-roledescription="carrousel" aria-label="Les écrans de PassRun"><div class="caro-piste" tabindex="0"><img src="assets/img/labo/passrun/calendrier.webp" alt="PassRun : le calendrier de la semaine" loading="lazy"><img src="assets/img/labo/passrun/saison.webp" alt="PassRun : le fil de la saison et les programmes" loading="lazy"><img src="assets/img/labo/passrun/progres.webp" alt="PassRun : les objectifs et les progrès" loading="lazy"><img src="assets/img/labo/passrun/nutrition.webp" alt="PassRun : la nutrition du jour" loading="lazy"><img src="assets/img/labo/passrun/recettes.webp" alt="PassRun : le carnet de recettes" loading="lazy"><img src="assets/img/labo/passrun/seance.webp" alt="PassRun : créer une séance" loading="lazy"></div><button type="button" class="caro-bt g" aria-label="Slide précédente">‹</button><button type="button" class="caro-bt d" aria-label="Slide suivante">›</button><span class="caro-n">1 / 6</span></div>
       </div>
     </article>
 
