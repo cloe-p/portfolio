@@ -628,15 +628,15 @@ labo += f"""  <div class="ouv" style="min-height:62svh">
   <section>
     <div class="barre-labo">
       <div class="onglets" role="group" aria-label="Projets d'école ou projets perso">
-        <button type="button" aria-pressed="true" data-o="tout">Tout <small>13</small></button>
+        <button type="button" aria-pressed="true" data-o="tout">Tout <small>14</small></button>
         <button type="button" aria-pressed="false" data-o="ecole">École <small>10</small></button>
-        <button type="button" aria-pressed="false" data-o="perso">Perso <small>3</small></button>
+        <button type="button" aria-pressed="false" data-o="perso">Perso <small>4</small></button>
       </div>
       <div class="filtres" role="group" aria-label="Type de projet">
         <button type="button" aria-pressed="true" data-f="tout">Tous les types</button>
         <button type="button" aria-pressed="false" data-f="identite">Identité visuelle</button>
         <button type="button" aria-pressed="false" data-f="strategie">Stratégie</button>
-        <button type="button" aria-pressed="false" data-f="web">Web &amp; podcast</button>
+        <button type="button" aria-pressed="false" data-f="web">Web, app &amp; podcast</button>
         <button type="button" aria-pressed="false" data-f="video">Vidéo</button>
         <button type="button" aria-pressed="false" data-f="photo">Photo</button>
       </div>
@@ -782,7 +782,18 @@ labo += f"""  <div class="ouv" style="min-height:62svh">
     </article>
 
     <div class="zone-perso">
-    <header class="chapitre" data-o="perso"><span>3 projets</span><h2>Projets perso</h2><p>Ce que je fais pour moi, par curiosité : écrire, monter, photographier.</p></header>
+    <header class="chapitre" data-o="perso"><span>4 projets</span><h2>Projets perso</h2><p>Ce que je fais pour moi, par curiosité : écrire, monter, photographier, concevoir.</p></header>
+    <article class="projet-labo duo" data-cat="perso web" id="passrun">
+      <div class="cote"><div class="etiquettes"><span>Perso</span><span>Design d'app</span><span>En cours</span></div>
+      <div class="chap"><h2>PassRun</h2><p class="brief">Une appli de course à pied et de nutrition : un coach, un calendrier d'entraînement, des objectifs et des recettes pour bien manger. J'en ai refait entièrement le design, avec une utilisation intensive de l'IA. L'appli est toujours en cours : elle n'est pas terminée et continue d'évoluer.</p>
+      <ul class="competences"><li>UI design</li><li>Expérience utilisateur</li><li>IA générative</li><li>Design system</li></ul></div></div>
+      <div class="medias">
+        <div class="avant" style="max-width:560px">{z("assets/img/labo/passrun/avant.webp", "PassRun avant la refonte : l'écran d'accueil")}<span class="fl" aria-hidden="true">→</span>{z("assets/img/labo/passrun/accueil.webp", "PassRun après la refonte : l'écran d'accueil")}</div>
+        <p class="avant-com" style="text-align:left;margin:10px 0 0;max-width:560px">L'accueil, avant et après la refonte</p>
+        <div class="ecrans" style="grid-template-columns:repeat(3,1fr)">{z("assets/img/labo/passrun/calendrier.webp", "PassRun : le calendrier de la semaine")}{z("assets/img/labo/passrun/saison.webp", "PassRun : le fil de la saison et les programmes")}{z("assets/img/labo/passrun/progres.webp", "PassRun : les objectifs et les progrès")}{z("assets/img/labo/passrun/nutrition.webp", "PassRun : la nutrition du jour")}{z("assets/img/labo/passrun/recettes.webp", "PassRun : le carnet de recettes")}{z("assets/img/labo/passrun/seance.webp", "PassRun : créer une séance")}</div>
+      </div>
+    </article>
+
     <article class="projet-labo duo" data-cat="perso strategie" id="linkedin">
       <div class="cote"><div class="etiquettes"><span>Perso</span><span>LinkedIn</span></div>
       <div class="chap"><h2>Alternante, mais pas que&nbsp;!</h2><p class="brief">Pendant mon alternance, j'ai testé LinkedIn pour moi. Une collègue rédactrice web m'a appris les codes, puis j'ai écrit et designé mes posts pour parler aux étudiants et aux jeunes actifs, avec humour et sincérité.</p>
