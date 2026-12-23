@@ -788,7 +788,7 @@ labo += f"""  <div class="ouv" style="min-height:62svh">
     <header class="chapitre" data-o="perso"><span>4 projets</span><h2>Projets perso</h2><p>Ce que je fais pour moi, par curiosité : écrire, monter, photographier, concevoir.</p></header>
     <article class="projet-labo duo" data-cat="perso web" id="passrun">
       <div class="cote"><div class="etiquettes"><span>Perso</span><span>Design d'app</span><span>En cours</span></div>
-      <div class="chap"><h2>PassRun</h2><p class="brief">Une appli de course à pied et de nutrition : un coach, un calendrier d'entraînement, des objectifs et des recettes pour bien manger. J'en ai refait entièrement le design, avec une utilisation intensive de l'IA. L'appli est toujours en cours : elle n'est pas terminée et continue d'évoluer.</p>
+      <div class="chap"><h2>PassRun</h2><p class="brief">PassRun, c'est l'appli qui m'accompagne dans mes sorties running… et jusque dans mon assiette. J'en ai repensé tout le design, de l'écran d'accueil aux recettes, en travaillant main dans la main avec l'IA. Elle est encore en chantier : je l'améliore au fil de mes idées et de mes kilomètres.</p>
       <ul class="competences"><li>UI design</li><li>Expérience utilisateur</li><li>IA générative</li><li>Design system</li></ul></div></div>
       <div class="medias">
         <div class="avant" style="max-width:560px">{z("assets/img/labo/passrun/avant.webp", "PassRun avant la refonte : l'écran d'accueil")}<span class="fl" aria-hidden="true">→</span>{z("assets/img/labo/passrun/accueil.webp", "PassRun après la refonte : l'écran d'accueil")}</div>
