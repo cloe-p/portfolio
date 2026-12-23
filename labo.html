@@ -217,7 +217,10 @@ dialog.li-modal { padding-top: 68px; width: min(1080px, 94vw); grid-template-col
 .li-modal dl div { display: flex; flex-direction: column-reverse; }
 .li-modal dd { margin: 0; font-weight: 700; font-size: 20px; color: var(--lilas); } .li-modal dt { font-size: 12.5px; color: var(--doux); }
 .li-modal .caro { margin: 0; border-radius: 16px; }
-@media (max-width: 760px) { .li-modal .caro-n { right: auto; left: 10px; } dialog.li-modal[open] { grid-template-columns: 1fr; } .li-modal .caro { order: -1; max-width: 340px; } .li-modal .li-post { max-height: none; overflow: visible; } }
+.li-modal .caro { aspect-ratio: 4 / 5; width: 100%; align-self: start; }
+.li-modal .caro-piste { height: 100%; }
+.li-modal .caro-piste img { height: 100%; }
+@media (max-width: 980px) { .li-modal .caro-n { right: auto; left: 10px; } dialog.li-modal[open] { grid-template-columns: 1fr; } .li-modal .caro { order: -1; max-width: 340px; } .li-modal .li-post { max-height: none; overflow: visible; } }
 .li-posts dl { gap: 4px 8px; grid-template-columns: repeat(4, minmax(0, auto)); } .li-posts dt { white-space: nowrap; font-size: 11px; }
 .li-posts li { border: 1px solid var(--ligne); border-radius: 18px; padding: 18px 18px 14px; display: flex; flex-direction: column; }
 .li-posts .sujet { flex: none !important; }
@@ -702,8 +705,9 @@ Psst, abonne-toi pour spill the tea !</p>
   au.addEventListener('pause', () => { bt.textContent = '▶'; bt.setAttribute('aria-label', (window.t || (x => x))('Écouter le podcast')); });
   au.addEventListener('timeupdate', () => { const d = au.duration || 43; barre.firstElementChild.style.width = (au.currentTime / d * 100) + '%'; t.textContent = mmss(au.currentTime) + ' / ' + mmss(d); });
 
-  document.querySelectorAll('.carte-bref').forEach(c => c.addEventListener('click', () => document.getElementById(c.dataset.fiche).showModal()));
-  document.querySelectorAll('.lire').forEach(c => c.addEventListener('click', () => { const d = document.getElementById(c.dataset.post); d.showModal(); d.querySelector('.caro-piste').dispatchEvent(new Event('scroll')); }));
+  const charge = d => d.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+  document.querySelectorAll('.carte-bref').forEach(c => c.addEventListener('click', () => { const d = document.getElementById(c.dataset.fiche); charge(d); d.showModal(); }));
+  document.querySelectorAll('.lire').forEach(c => c.addEventListener('click', () => { const d = document.getElementById(c.dataset.post); charge(d); d.showModal(); d.querySelector('.caro-piste').dispatchEvent(new Event('scroll')); }));
   document.querySelectorAll('dialog.fiche').forEach(d => {
     d.querySelector('.fermer').addEventListener('click', () => d.close());
     d.addEventListener('click', e => { if (e.target === d) d.close(); });
